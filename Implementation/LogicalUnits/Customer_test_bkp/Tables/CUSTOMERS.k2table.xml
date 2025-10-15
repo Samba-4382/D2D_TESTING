@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TableObject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Name>CUSTOMERS</Name>
+  <ID>tbl_CUSTOMERS</ID>
+  <EntityId>CUSTOMER_ID</EntityId>
+  <Columns>
+    <Column name="CUSTOMER_ID" id="CUSTOMER_ID" index="0" datatype="REAL" mandatory="true" />
+    <Column name="FIRST_NAME" id="FIRST_NAME" index="1" datatype="TEXT" />
+    <Column name="MIDDLE_NAME" id="MIDDLE_NAME" index="2" datatype="TEXT" />
+    <Column name="LAST_NAME" id="LAST_NAME" index="3" datatype="TEXT" />
+    <Column name="EMAIL" id="EMAIL" index="4" datatype="TEXT" />
+    <Column name="ALT_EMAIL" id="ALT_EMAIL" index="5" datatype="TEXT" />
+    <Column name="PHONE" id="PHONE" index="6" datatype="TEXT" />
+    <Column name="ALT_PHONE" id="ALT_PHONE" index="7" datatype="TEXT" />
+    <Column name="SSN" id="SSN" index="8" datatype="TEXT" />
+    <Column name="DATE_OF_BIRTH" id="DATE_OF_BIRTH" index="9" datatype="DATETIME" />
+    <Column name="ADDRESS_LINE1" id="ADDRESS_LINE1" index="10" datatype="TEXT" />
+    <Column name="ADDRESS_LINE2" id="ADDRESS_LINE2" index="11" datatype="TEXT" />
+    <Column name="CITY" id="CITY" index="12" datatype="TEXT" />
+    <Column name="STATE_PROVINCE" id="STATE_PROVINCE" index="13" datatype="TEXT" />
+    <Column name="POSTAL_CODE" id="POSTAL_CODE" index="14" datatype="TEXT" />
+    <Column name="COUNTRY" id="COUNTRY" index="15" datatype="TEXT" />
+    <Column name="GENDER" id="GENDER" index="16" datatype="TEXT" />
+    <Column name="MARITAL_STATUS" id="MARITAL_STATUS" index="17" datatype="TEXT" />
+    <Column name="NATIONAL_ID" id="NATIONAL_ID" index="18" datatype="TEXT" />
+    <Column name="PASSPORT_NO" id="PASSPORT_NO" index="19" datatype="TEXT" />
+    <Column name="SIGNUP_DATE" id="SIGNUP_DATE" index="20" datatype="DATETIME" />
+    <Column name="LAST_LOGIN_TS" id="LAST_LOGIN_TS" index="21" datatype="DATETIME" />
+    <Column name="LAST_LOGIN_TZ" id="LAST_LOGIN_TZ" index="22" datatype="TEXT" />
+    <Column name="BALANCE" id="BALANCE" index="23" datatype="REAL" />
+    <Column name="CREDIT_LIMIT" id="CREDIT_LIMIT" index="24" datatype="REAL" />
+    <Column name="RISK_SCORE" id="RISK_SCORE" index="25" datatype="REAL" />
+    <Column name="LOYALTY_POINTS" id="LOYALTY_POINTS" index="26" datatype="REAL" />
+    <Column name="IS_VIP" id="IS_VIP" index="27" datatype="TEXT" />
+    <Column name="PREFERRED_LANGUAGE" id="PREFERRED_LANGUAGE" index="28" datatype="TEXT" />
+    <Column name="TIMEZONE" id="TIMEZONE" index="29" datatype="TEXT" />
+    <Column name="MARKETING_OPT_IN" id="MARKETING_OPT_IN" index="30" datatype="TEXT" />
+    <Column name="COMM_CHANNEL" id="COMM_CHANNEL" index="31" datatype="TEXT" />
+    <Column name="AVATAR_RAW" id="AVATAR_RAW" index="32" datatype="BLOB" />
+    <Column name="PROFILE_BLOB" id="PROFILE_BLOB" index="33" datatype="BLOB" />
+    <Column name="NOTES" id="NOTES" index="34" datatype="BLOB" />
+    <Column name="PREFERENCES_JSON" id="PREFERENCES_JSON" index="35" datatype="BLOB" />
+    <Column name="HOME_LAT" id="HOME_LAT" index="36" datatype="REAL" />
+    <Column name="HOME_LON" id="HOME_LON" index="37" datatype="REAL" />
+    <Column name="FAVORITE_NUMBER" id="FAVORITE_NUMBER" index="38" datatype="REAL" />
+    <Column name="SMALL_FLAG" id="SMALL_FLAG" index="39" datatype="REAL" />
+    <Column name="FLOAT_SCORE" id="FLOAT_SCORE" index="40" datatype="TEXT" />
+    <Column name="DOUBLE_SCORE" id="DOUBLE_SCORE" index="41" datatype="TEXT" />
+    <Column name="HEIGHT_CM" id="HEIGHT_CM" index="42" datatype="REAL" />
+    <Column name="WEIGHT_KG" id="WEIGHT_KG" index="43" datatype="REAL" />
+    <Column name="CHILDREN_COUNT" id="CHILDREN_COUNT" index="44" datatype="REAL" />
+    <Column name="CREATED_AT" id="CREATED_AT" index="45" datatype="DATETIME" />
+    <Column name="UPDATED_AT" id="UPDATED_AT" index="46" datatype="DATETIME" />
+    <Column name="VALID_FROM" id="VALID_FROM" index="47" datatype="DATETIME" />
+    <Column name="VALID_TO" id="VALID_TO" index="48" datatype="DATETIME" />
+    <Column name="ROW_VERSION" id="ROW_VERSION" index="49" datatype="REAL" />
+  </Columns>
+  <IndexesList>
+    <Index id="1" pk="true" unique="true" instanceOnly="true" columnsIdsList="CUSTOMER_ID" />
+  </IndexesList>
+  <EnrichmentList>
+  </EnrichmentList>
+  <LazyDataUpdate syncMethod="Inherited" performEvery="1.00:00:00">
+    <DecisionFunction></DecisionFunction>
+  </LazyDataUpdate>
+  <TriggersList>
+  </TriggersList>
+  <BasedOn>
+    <Source interface="D2d_oracle" schema="CUSTOMER" table="CUSTOMERS" timestamp="2025-09-29">
+      <ColumnsList>CUSTOMER_ID,FIRST_NAME,MIDDLE_NAME,LAST_NAME,EMAIL,ALT_EMAIL,PHONE,ALT_PHONE,SSN,DATE_OF_BIRTH,ADDRESS_LINE1,ADDRESS_LINE2,CITY,STATE_PROVINCE,POSTAL_CODE,COUNTRY,GENDER,MARITAL_STATUS,NATIONAL_ID,PASSPORT_NO,SIGNUP_DATE,LAST_LOGIN_TS,LAST_LOGIN_TZ,BALANCE,CREDIT_LIMIT,RISK_SCORE,LOYALTY_POINTS,IS_VIP,PREFERRED_LANGUAGE,TIMEZONE,MARKETING_OPT_IN,COMM_CHANNEL,AVATAR_RAW,PROFILE_BLOB,NOTES,PREFERENCES_JSON,HOME_LAT,HOME_LON,FAVORITE_NUMBER,SMALL_FLAG,FLOAT_SCORE,DOUBLE_SCORE,HEIGHT_CM,WEIGHT_KG,CHILDREN_COUNT,CREATED_AT,UPDATED_AT,VALID_FROM,VALID_TO,ROW_VERSION</ColumnsList>
+    </Source>
+  </BasedOn>
+</TableObject>

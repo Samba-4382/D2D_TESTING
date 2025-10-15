@@ -1,0 +1,615 @@
+stages:
+  Input:
+    actors:
+      PopulationArgs:
+        parent: PopulationArgs
+        readonly: true
+        in:
+          CUSTOMER_ID:
+            external: CUSTOMER_ID
+            schema: any
+            mandatory: false
+          FIRST_NAME:
+            external: FIRST_NAME
+            schema: any
+            mandatory: false
+          MIDDLE_NAME:
+            external: MIDDLE_NAME
+            schema: any
+            mandatory: false
+          LAST_NAME:
+            external: LAST_NAME
+            schema: any
+            mandatory: false
+          EMAIL:
+            external: EMAIL
+            schema: any
+            mandatory: false
+          ALT_EMAIL:
+            external: ALT_EMAIL
+            schema: any
+            mandatory: false
+          PHONE:
+            external: PHONE
+            schema: any
+            mandatory: false
+          ALT_PHONE:
+            external: ALT_PHONE
+            schema: any
+            mandatory: false
+          SSN:
+            external: SSN
+            schema: any
+            mandatory: false
+          DATE_OF_BIRTH:
+            external: DATE_OF_BIRTH
+            schema: any
+            mandatory: false
+          ADDRESS_LINE1:
+            external: ADDRESS_LINE1
+            schema: any
+            mandatory: false
+          ADDRESS_LINE2:
+            external: ADDRESS_LINE2
+            schema: any
+            mandatory: false
+          CITY:
+            external: CITY
+            schema: any
+            mandatory: false
+          STATE_PROVINCE:
+            external: STATE_PROVINCE
+            schema: any
+            mandatory: false
+          POSTAL_CODE:
+            external: POSTAL_CODE
+            schema: any
+            mandatory: false
+          COUNTRY:
+            external: COUNTRY
+            schema: any
+            mandatory: false
+          GENDER:
+            external: GENDER
+            schema: any
+            mandatory: false
+          MARITAL_STATUS:
+            external: MARITAL_STATUS
+            schema: any
+            mandatory: false
+          NATIONAL_ID:
+            external: NATIONAL_ID
+            schema: any
+            mandatory: false
+          PASSPORT_NO:
+            external: PASSPORT_NO
+            schema: any
+            mandatory: false
+          SIGNUP_DATE:
+            external: SIGNUP_DATE
+            schema: any
+            mandatory: false
+          LAST_LOGIN_TS:
+            external: LAST_LOGIN_TS
+            schema: any
+            mandatory: false
+          LAST_LOGIN_TZ:
+            external: LAST_LOGIN_TZ
+            schema: any
+            mandatory: false
+          BALANCE:
+            external: BALANCE
+            schema: any
+            mandatory: false
+          CREDIT_LIMIT:
+            external: CREDIT_LIMIT
+            schema: any
+            mandatory: false
+          RISK_SCORE:
+            external: RISK_SCORE
+            schema: any
+            mandatory: false
+          LOYALTY_POINTS:
+            external: LOYALTY_POINTS
+            schema: any
+            mandatory: false
+          IS_VIP:
+            external: IS_VIP
+            schema: any
+            mandatory: false
+          PREFERRED_LANGUAGE:
+            external: PREFERRED_LANGUAGE
+            schema: any
+            mandatory: false
+          TIMEZONE:
+            external: TIMEZONE
+            schema: any
+            mandatory: false
+          MARKETING_OPT_IN:
+            external: MARKETING_OPT_IN
+            schema: any
+            mandatory: false
+          COMM_CHANNEL:
+            external: COMM_CHANNEL
+            schema: any
+            mandatory: false
+          AVATAR_RAW:
+            external: AVATAR_RAW
+            schema: any
+            mandatory: false
+          PROFILE_BLOB:
+            external: PROFILE_BLOB
+            schema: any
+            mandatory: false
+          NOTES:
+            external: NOTES
+            schema: any
+            mandatory: false
+          PREFERENCES_JSON:
+            external: PREFERENCES_JSON
+            schema: any
+            mandatory: false
+          HOME_LAT:
+            external: HOME_LAT
+            schema: any
+            mandatory: false
+          HOME_LON:
+            external: HOME_LON
+            schema: any
+            mandatory: false
+          FAVORITE_NUMBER:
+            external: FAVORITE_NUMBER
+            schema: any
+            mandatory: false
+          SMALL_FLAG:
+            external: SMALL_FLAG
+            schema: any
+            mandatory: false
+          FLOAT_SCORE:
+            external: FLOAT_SCORE
+            schema: any
+            mandatory: false
+          DOUBLE_SCORE:
+            external: DOUBLE_SCORE
+            schema: any
+            mandatory: false
+          HEIGHT_CM:
+            external: HEIGHT_CM
+            schema: any
+            mandatory: false
+          WEIGHT_KG:
+            external: WEIGHT_KG
+            schema: any
+            mandatory: false
+          CHILDREN_COUNT:
+            external: CHILDREN_COUNT
+            schema: any
+            mandatory: false
+          CREATED_AT:
+            external: CREATED_AT
+            schema: any
+            mandatory: false
+          UPDATED_AT:
+            external: UPDATED_AT
+            schema: any
+            mandatory: false
+          VALID_FROM:
+            external: VALID_FROM
+            schema: any
+            mandatory: false
+          VALID_TO:
+            external: VALID_TO
+            schema: any
+            mandatory: false
+          ROW_VERSION:
+            external: ROW_VERSION
+            schema: any
+            mandatory: false
+        out:
+          parent_rows:
+            schema: '#ref'
+      SyncDeleteMode:
+        parent: SyncDeleteMode
+        in:
+          interface:
+            schema: any
+          table:
+            const: null
+            external: table
+  Source:
+    actors:
+      Get Sync Source Data Indicator:
+        parent: InnerFlow
+        condition: value
+        in:
+          flowName:
+            const: GetSyncSourceDataIndicator
+        out:
+          value:
+            schema: boolean
+      Query:
+        parent: SourceDbQuery
+        in:
+          interface:
+            const: D2d_oracle
+          sql:
+            const: select * from CUSTOMER.CUSTOMERS
+          parent_rows:
+            link: PopulationArgs/parent_rows
+        out:
+          result:
+            schema: '#ref'
+      Get SEQ_CACHE_INTERFACE:
+        parent: FabricSetRead
+        in:
+          key:
+            const: SEQ_CACHE_INTERFACE
+            default: false
+      Get MASKING_CACHE_TTL:
+        parent: FabricSetRead
+        in:
+          key:
+            const: MASKING_CACHE_TTL
+            default: false
+  Mask Data Based On Catalog:
+    actors:
+      Catalog Masking Mapper:
+        parent: CatalogMaskingMapper
+        in:
+          interface:
+            const: null
+            link: Get SEQ_CACHE_INTERFACE/result
+          mtable:
+            schema: any
+          dataPlatform:
+            const: D2d_oracle
+          schema:
+            const: CUSTOMER
+          dataset:
+            const: CUSTOMERS
+          useExecutionId:
+            const: true
+          ttl:
+            link: Get MASKING_CACHE_TTL/result
+            schema: number
+            mandatory: false
+          values:
+            link: Query/result
+  LU Table:
+    last: 1
+    actors:
+      CUSTOMERS:
+        parent: DbLoad
+        in:
+          interface:
+            const: fabric
+          schema:
+            const: null
+            external: schema
+          table:
+            const: null
+            external: table
+          fields:
+            const:
+            - CUSTOMER_ID
+            - FIRST_NAME
+            - MIDDLE_NAME
+            - LAST_NAME
+            - EMAIL
+            - ALT_EMAIL
+            - PHONE
+            - ALT_PHONE
+            - SSN
+            - DATE_OF_BIRTH
+            - ADDRESS_LINE1
+            - ADDRESS_LINE2
+            - CITY
+            - STATE_PROVINCE
+            - POSTAL_CODE
+            - COUNTRY
+            - GENDER
+            - MARITAL_STATUS
+            - NATIONAL_ID
+            - PASSPORT_NO
+            - SIGNUP_DATE
+            - LAST_LOGIN_TS
+            - LAST_LOGIN_TZ
+            - BALANCE
+            - CREDIT_LIMIT
+            - RISK_SCORE
+            - LOYALTY_POINTS
+            - IS_VIP
+            - PREFERRED_LANGUAGE
+            - TIMEZONE
+            - MARKETING_OPT_IN
+            - COMM_CHANNEL
+            - AVATAR_RAW
+            - PROFILE_BLOB
+            - NOTES
+            - PREFERENCES_JSON
+            - HOME_LAT
+            - HOME_LON
+            - FAVORITE_NUMBER
+            - SMALL_FLAG
+            - FLOAT_SCORE
+            - DOUBLE_SCORE
+            - HEIGHT_CM
+            - WEIGHT_KG
+            - CHILDREN_COUNT
+            - CREATED_AT
+            - UPDATED_AT
+            - VALID_FROM
+            - VALID_TO
+            - ROW_VERSION
+          keys:
+            const:
+            - CUSTOMER_ID
+          dialect:
+            const: sqlite
+          CUSTOMER_ID:
+            schema: any
+          FIRST_NAME:
+            schema: any
+          MIDDLE_NAME:
+            schema: any
+          LAST_NAME:
+            schema: any
+          EMAIL:
+            schema: any
+          ALT_EMAIL:
+            schema: any
+          PHONE:
+            schema: any
+          ALT_PHONE:
+            schema: any
+          SSN:
+            schema: any
+          DATE_OF_BIRTH:
+            schema: any
+          ADDRESS_LINE1:
+            schema: any
+          ADDRESS_LINE2:
+            schema: any
+          CITY:
+            schema: any
+          STATE_PROVINCE:
+            schema: any
+          POSTAL_CODE:
+            schema: any
+          COUNTRY:
+            schema: any
+          GENDER:
+            schema: any
+          MARITAL_STATUS:
+            schema: any
+          NATIONAL_ID:
+            schema: any
+          PASSPORT_NO:
+            schema: any
+          SIGNUP_DATE:
+            schema: any
+          LAST_LOGIN_TS:
+            schema: any
+          LAST_LOGIN_TZ:
+            schema: any
+          BALANCE:
+            schema: any
+          CREDIT_LIMIT:
+            schema: any
+          RISK_SCORE:
+            schema: any
+          LOYALTY_POINTS:
+            schema: any
+          IS_VIP:
+            schema: any
+          PREFERRED_LANGUAGE:
+            schema: any
+          TIMEZONE:
+            schema: any
+          MARKETING_OPT_IN:
+            schema: any
+          COMM_CHANNEL:
+            schema: any
+          AVATAR_RAW:
+            schema: any
+          PROFILE_BLOB:
+            schema: any
+          NOTES:
+            schema: any
+          PREFERENCES_JSON:
+            schema: any
+          HOME_LAT:
+            schema: any
+          HOME_LON:
+            schema: any
+          FAVORITE_NUMBER:
+            schema: any
+          SMALL_FLAG:
+            schema: any
+          FLOAT_SCORE:
+            schema: any
+          DOUBLE_SCORE:
+            schema: any
+          HEIGHT_CM:
+            schema: any
+          WEIGHT_KG:
+            schema: any
+          CHILDREN_COUNT:
+            schema: any
+          CREATED_AT:
+            schema: any
+          UPDATED_AT:
+            schema: any
+          VALID_FROM:
+            schema: any
+          VALID_TO:
+            schema: any
+          ROW_VERSION:
+            schema: any
+          params:
+            link:
+              path: Catalog Masking Mapper/values
+              iterate: Iterate
+  Post Load: {
+    }
+schemas:
+  PopulationArgs.out.parent_rows:
+    type: array
+    items:
+      type: object
+      properties:
+        CUSTOMER_ID:
+          type: integer
+  Query.out.result:
+    type: object
+    properties:
+      CUSTOMER_ID:
+        type: {
+          }
+      FIRST_NAME:
+        type: {
+          }
+      MIDDLE_NAME:
+        type: {
+          }
+      LAST_NAME:
+        type: {
+          }
+      EMAIL:
+        type: {
+          }
+      ALT_EMAIL:
+        type: {
+          }
+      PHONE:
+        type: {
+          }
+      ALT_PHONE:
+        type: {
+          }
+      SSN:
+        type: {
+          }
+      DATE_OF_BIRTH:
+        type: {
+          }
+      ADDRESS_LINE1:
+        type: {
+          }
+      ADDRESS_LINE2:
+        type: {
+          }
+      CITY:
+        type: {
+          }
+      STATE_PROVINCE:
+        type: {
+          }
+      POSTAL_CODE:
+        type: {
+          }
+      COUNTRY:
+        type: {
+          }
+      GENDER:
+        type: {
+          }
+      MARITAL_STATUS:
+        type: {
+          }
+      NATIONAL_ID:
+        type: {
+          }
+      PASSPORT_NO:
+        type: {
+          }
+      SIGNUP_DATE:
+        type: {
+          }
+      LAST_LOGIN_TS:
+        type: {
+          }
+      LAST_LOGIN_TZ:
+        type: {
+          }
+      BALANCE:
+        type: {
+          }
+      CREDIT_LIMIT:
+        type: {
+          }
+      RISK_SCORE:
+        type: {
+          }
+      LOYALTY_POINTS:
+        type: {
+          }
+      IS_VIP:
+        type: {
+          }
+      PREFERRED_LANGUAGE:
+        type: {
+          }
+      TIMEZONE:
+        type: {
+          }
+      MARKETING_OPT_IN:
+        type: {
+          }
+      COMM_CHANNEL:
+        type: {
+          }
+      AVATAR_RAW:
+        type: {
+          }
+      PROFILE_BLOB:
+        type: {
+          }
+      NOTES:
+        type: {
+          }
+      PREFERENCES_JSON:
+        type: {
+          }
+      HOME_LAT:
+        type: {
+          }
+      HOME_LON:
+        type: {
+          }
+      FAVORITE_NUMBER:
+        type: {
+          }
+      SMALL_FLAG:
+        type: {
+          }
+      FLOAT_SCORE:
+        type: {
+          }
+      DOUBLE_SCORE:
+        type: {
+          }
+      HEIGHT_CM:
+        type: {
+          }
+      WEIGHT_KG:
+        type: {
+          }
+      CHILDREN_COUNT:
+        type: {
+          }
+      CREATED_AT:
+        type: {
+          }
+      UPDATED_AT:
+        type: {
+          }
+      VALID_FROM:
+        type: {
+          }
+      VALID_TO:
+        type: {
+          }
+      ROW_VERSION:
+        type: {
+          }

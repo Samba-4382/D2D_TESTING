@@ -1,0 +1,49 @@
+stages:
+  Stage 1:
+    actors:
+      DbCommand1:
+        parent: DbCommand
+        in:
+          interface:
+            const: POSTGRESQL_ADMIN
+          sql:
+            const: select * from k2masking.uniqueness
+        out:
+          result:
+            schema: '#ref'
+  Stage 2:
+    actors:
+      CsvBuilder1:
+        parent: CsvBuilder
+        in:
+          maps:
+            link:
+              path: DbCommand1/result
+              iterate: Iterate
+  Stage 3:
+    actors:
+      FileWrite1:
+        parent: FileWrite
+        in:
+          interface:
+            const: file:///opt/apps/fabric/workspace/project/project-resources
+          path:
+            const: uniqueness.csv
+          stream:
+            link: CsvBuilder1/csv
+schemas:
+  DbCommand1.out.result:
+    type: array
+    items:
+      type: object
+      properties:
+        environment:
+          type: string
+        execution_id:
+          type: string
+        masking_id:
+          type: string
+        masked_value:
+          type: string
+        expiration_date:
+          type: integer

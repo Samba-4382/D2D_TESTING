@@ -1,0 +1,625 @@
+stages:
+  Input:
+    actors:
+      PopulationArgs:
+        parent: PopulationArgs
+        readonly: true
+        in:
+          ORDER_ID:
+            external: ORDER_ID
+            schema: any
+            mandatory: false
+          CUSTOMER_ID:
+            external: CUSTOMER_ID
+            schema: any
+            mandatory: false
+          ORDER_TS:
+            external: ORDER_TS
+            schema: any
+            mandatory: false
+          ORDER_TS_TZ:
+            external: ORDER_TS_TZ
+            schema: any
+            mandatory: false
+          ORDER_DATE:
+            external: ORDER_DATE
+            schema: any
+            mandatory: false
+          AMOUNT:
+            external: AMOUNT
+            schema: any
+            mandatory: false
+          TAX_AMOUNT:
+            external: TAX_AMOUNT
+            schema: any
+            mandatory: false
+          DISCOUNT_AMOUNT:
+            external: DISCOUNT_AMOUNT
+            schema: any
+            mandatory: false
+          SHIPPING_FEE:
+            external: SHIPPING_FEE
+            schema: any
+            mandatory: false
+          CURRENCY:
+            external: CURRENCY
+            schema: any
+            mandatory: false
+          STATUS:
+            external: STATUS
+            schema: any
+            mandatory: false
+          PAYMENT_METHOD:
+            external: PAYMENT_METHOD
+            schema: any
+            mandatory: false
+          CARD_BRAND:
+            external: CARD_BRAND
+            schema: any
+            mandatory: false
+          CARD_LAST4:
+            external: CARD_LAST4
+            schema: any
+            mandatory: false
+          CARD_BIN:
+            external: CARD_BIN
+            schema: any
+            mandatory: false
+          CARD_EXP_MONTH:
+            external: CARD_EXP_MONTH
+            schema: any
+            mandatory: false
+          CARD_EXP_YEAR:
+            external: CARD_EXP_YEAR
+            schema: any
+            mandatory: false
+          IP_ADDRESS:
+            external: IP_ADDRESS
+            schema: any
+            mandatory: false
+          DEVICE_ID:
+            external: DEVICE_ID
+            schema: any
+            mandatory: false
+          DEVICE_FINGERPRINT:
+            external: DEVICE_FINGERPRINT
+            schema: any
+            mandatory: false
+          USER_AGENT:
+            external: USER_AGENT
+            schema: any
+            mandatory: false
+          CHANNEL:
+            external: CHANNEL
+            schema: any
+            mandatory: false
+          PROMO_CODE:
+            external: PROMO_CODE
+            schema: any
+            mandatory: false
+          AFFILIATE_ID:
+            external: AFFILIATE_ID
+            schema: any
+            mandatory: false
+          MERCHANT_ID:
+            external: MERCHANT_ID
+            schema: any
+            mandatory: false
+          STORE_ID:
+            external: STORE_ID
+            schema: any
+            mandatory: false
+          ITEMS_COUNT:
+            external: ITEMS_COUNT
+            schema: any
+            mandatory: false
+          FRAUD_SCORE:
+            external: FRAUD_SCORE
+            schema: any
+            mandatory: false
+          GEO_LAT:
+            external: GEO_LAT
+            schema: any
+            mandatory: false
+          GEO_LON:
+            external: GEO_LON
+            schema: any
+            mandatory: false
+          SHIPPING_ADDR1:
+            external: SHIPPING_ADDR1
+            schema: any
+            mandatory: false
+          SHIPPING_ADDR2:
+            external: SHIPPING_ADDR2
+            schema: any
+            mandatory: false
+          SHIPPING_CITY:
+            external: SHIPPING_CITY
+            schema: any
+            mandatory: false
+          SHIPPING_STATE:
+            external: SHIPPING_STATE
+            schema: any
+            mandatory: false
+          SHIPPING_POSTAL_CODE:
+            external: SHIPPING_POSTAL_CODE
+            schema: any
+            mandatory: false
+          SHIPPING_COUNTRY:
+            external: SHIPPING_COUNTRY
+            schema: any
+            mandatory: false
+          BILLING_ADDR1:
+            external: BILLING_ADDR1
+            schema: any
+            mandatory: false
+          BILLING_ADDR2:
+            external: BILLING_ADDR2
+            schema: any
+            mandatory: false
+          BILLING_CITY:
+            external: BILLING_CITY
+            schema: any
+            mandatory: false
+          BILLING_STATE:
+            external: BILLING_STATE
+            schema: any
+            mandatory: false
+          BILLING_POSTAL_CODE:
+            external: BILLING_POSTAL_CODE
+            schema: any
+            mandatory: false
+          BILLING_COUNTRY:
+            external: BILLING_COUNTRY
+            schema: any
+            mandatory: false
+          GIFT_WRAP:
+            external: GIFT_WRAP
+            schema: any
+            mandatory: false
+          IS_GIFT:
+            external: IS_GIFT
+            schema: any
+            mandatory: false
+          SPECIAL_INSTRUCTIONS:
+            external: SPECIAL_INSTRUCTIONS
+            schema: any
+            mandatory: false
+          REFERENCE_ID:
+            external: REFERENCE_ID
+            schema: any
+            mandatory: false
+          SSN:
+            external: SSN
+            schema: any
+            mandatory: false
+          CREATED_AT:
+            external: CREATED_AT
+            schema: any
+            mandatory: false
+          UPDATED_AT:
+            external: UPDATED_AT
+            schema: any
+            mandatory: false
+          CANCELLED_AT:
+            external: CANCELLED_AT
+            schema: any
+            mandatory: false
+          RETURN_WINDOW_DAYS:
+            external: RETURN_WINDOW_DAYS
+            schema: any
+            mandatory: false
+          VERSION:
+            external: VERSION
+            schema: any
+            mandatory: false
+      SyncDeleteMode:
+        parent: SyncDeleteMode
+        in:
+          interface:
+            schema: any
+          table:
+            const: null
+            external: table
+  Source:
+    actors:
+      Get Sync Source Data Indicator:
+        parent: InnerFlow
+        condition: value
+        in:
+          flowName:
+            const: GetSyncSourceDataIndicator
+        out:
+          value:
+            schema: boolean
+      Query:
+        parent: SourceDbQuery
+        in:
+          interface:
+            const: D2d_oracle
+          sql:
+            const: select * from CUSTOMER.ORDERS
+          parent_rows:
+            link: PopulationArgs/parent_rows
+        out:
+          result:
+            schema: '#ref'
+      Get SEQ_CACHE_INTERFACE:
+        parent: FabricSetRead
+        in:
+          key:
+            const: SEQ_CACHE_INTERFACE
+            default: false
+      Get MASKING_CACHE_TTL:
+        parent: FabricSetRead
+        in:
+          key:
+            const: MASKING_CACHE_TTL
+            default: false
+  Mask Data Based On Catalog:
+    actors:
+      Catalog Masking Mapper:
+        parent: CatalogMaskingMapper
+        in:
+          interface:
+            const: null
+            link: Get SEQ_CACHE_INTERFACE/result
+          mtable:
+            schema: any
+          dataPlatform:
+            const: D2d_oracle
+          schema:
+            const: CUSTOMER
+          dataset:
+            const: ORDERS
+          useExecutionId:
+            const: true
+          ttl:
+            link: Get MASKING_CACHE_TTL/result
+            schema: number
+            mandatory: false
+          values:
+            link: Query/result
+  LU Table:
+    last: 1
+    actors:
+      ORDERS:
+        parent: DbLoad
+        in:
+          interface:
+            const: fabric
+          schema:
+            const: null
+            external: schema
+          table:
+            const: null
+            external: table
+          fields:
+            const:
+            - ORDER_ID
+            - CUSTOMER_ID
+            - ORDER_TS
+            - ORDER_TS_TZ
+            - ORDER_DATE
+            - AMOUNT
+            - TAX_AMOUNT
+            - DISCOUNT_AMOUNT
+            - SHIPPING_FEE
+            - CURRENCY
+            - STATUS
+            - PAYMENT_METHOD
+            - CARD_BRAND
+            - CARD_LAST4
+            - CARD_BIN
+            - CARD_EXP_MONTH
+            - CARD_EXP_YEAR
+            - IP_ADDRESS
+            - DEVICE_ID
+            - DEVICE_FINGERPRINT
+            - USER_AGENT
+            - CHANNEL
+            - PROMO_CODE
+            - AFFILIATE_ID
+            - MERCHANT_ID
+            - STORE_ID
+            - ITEMS_COUNT
+            - FRAUD_SCORE
+            - GEO_LAT
+            - GEO_LON
+            - SHIPPING_ADDR1
+            - SHIPPING_ADDR2
+            - SHIPPING_CITY
+            - SHIPPING_STATE
+            - SHIPPING_POSTAL_CODE
+            - SHIPPING_COUNTRY
+            - BILLING_ADDR1
+            - BILLING_ADDR2
+            - BILLING_CITY
+            - BILLING_STATE
+            - BILLING_POSTAL_CODE
+            - BILLING_COUNTRY
+            - GIFT_WRAP
+            - IS_GIFT
+            - SPECIAL_INSTRUCTIONS
+            - REFERENCE_ID
+            - SSN
+            - CREATED_AT
+            - UPDATED_AT
+            - CANCELLED_AT
+            - RETURN_WINDOW_DAYS
+            - VERSION
+          keys:
+            const:
+            - ORDER_ID
+          dialect:
+            const: sqlite
+          ORDER_ID:
+            schema: any
+          CUSTOMER_ID:
+            schema: any
+          ORDER_TS:
+            schema: any
+          ORDER_TS_TZ:
+            schema: any
+          ORDER_DATE:
+            schema: any
+          AMOUNT:
+            schema: any
+          TAX_AMOUNT:
+            schema: any
+          DISCOUNT_AMOUNT:
+            schema: any
+          SHIPPING_FEE:
+            schema: any
+          CURRENCY:
+            schema: any
+          STATUS:
+            schema: any
+          PAYMENT_METHOD:
+            schema: any
+          CARD_BRAND:
+            schema: any
+          CARD_LAST4:
+            schema: any
+          CARD_BIN:
+            schema: any
+          CARD_EXP_MONTH:
+            schema: any
+          CARD_EXP_YEAR:
+            schema: any
+          IP_ADDRESS:
+            schema: any
+          DEVICE_ID:
+            schema: any
+          DEVICE_FINGERPRINT:
+            schema: any
+          USER_AGENT:
+            schema: any
+          CHANNEL:
+            schema: any
+          PROMO_CODE:
+            schema: any
+          AFFILIATE_ID:
+            schema: any
+          MERCHANT_ID:
+            schema: any
+          STORE_ID:
+            schema: any
+          ITEMS_COUNT:
+            schema: any
+          FRAUD_SCORE:
+            schema: any
+          GEO_LAT:
+            schema: any
+          GEO_LON:
+            schema: any
+          SHIPPING_ADDR1:
+            schema: any
+          SHIPPING_ADDR2:
+            schema: any
+          SHIPPING_CITY:
+            schema: any
+          SHIPPING_STATE:
+            schema: any
+          SHIPPING_POSTAL_CODE:
+            schema: any
+          SHIPPING_COUNTRY:
+            schema: any
+          BILLING_ADDR1:
+            schema: any
+          BILLING_ADDR2:
+            schema: any
+          BILLING_CITY:
+            schema: any
+          BILLING_STATE:
+            schema: any
+          BILLING_POSTAL_CODE:
+            schema: any
+          BILLING_COUNTRY:
+            schema: any
+          GIFT_WRAP:
+            schema: any
+          IS_GIFT:
+            schema: any
+          SPECIAL_INSTRUCTIONS:
+            schema: any
+          REFERENCE_ID:
+            schema: any
+          SSN:
+            schema: any
+          CREATED_AT:
+            schema: any
+          UPDATED_AT:
+            schema: any
+          CANCELLED_AT:
+            schema: any
+          RETURN_WINDOW_DAYS:
+            schema: any
+          VERSION:
+            schema: any
+          params:
+            link:
+              path: Catalog Masking Mapper/values
+              iterate: Iterate
+  Post Load: {
+    }
+schemas:
+  Query.out.result:
+    type: object
+    properties:
+      ORDER_ID:
+        type: {
+          }
+      CUSTOMER_ID:
+        type: {
+          }
+      ORDER_TS:
+        type: {
+          }
+      ORDER_TS_TZ:
+        type: {
+          }
+      ORDER_DATE:
+        type: {
+          }
+      AMOUNT:
+        type: {
+          }
+      TAX_AMOUNT:
+        type: {
+          }
+      DISCOUNT_AMOUNT:
+        type: {
+          }
+      SHIPPING_FEE:
+        type: {
+          }
+      CURRENCY:
+        type: {
+          }
+      STATUS:
+        type: {
+          }
+      PAYMENT_METHOD:
+        type: {
+          }
+      CARD_BRAND:
+        type: {
+          }
+      CARD_LAST4:
+        type: {
+          }
+      CARD_BIN:
+        type: {
+          }
+      CARD_EXP_MONTH:
+        type: {
+          }
+      CARD_EXP_YEAR:
+        type: {
+          }
+      IP_ADDRESS:
+        type: {
+          }
+      DEVICE_ID:
+        type: {
+          }
+      DEVICE_FINGERPRINT:
+        type: {
+          }
+      USER_AGENT:
+        type: {
+          }
+      CHANNEL:
+        type: {
+          }
+      PROMO_CODE:
+        type: {
+          }
+      AFFILIATE_ID:
+        type: {
+          }
+      MERCHANT_ID:
+        type: {
+          }
+      STORE_ID:
+        type: {
+          }
+      ITEMS_COUNT:
+        type: {
+          }
+      FRAUD_SCORE:
+        type: {
+          }
+      GEO_LAT:
+        type: {
+          }
+      GEO_LON:
+        type: {
+          }
+      SHIPPING_ADDR1:
+        type: {
+          }
+      SHIPPING_ADDR2:
+        type: {
+          }
+      SHIPPING_CITY:
+        type: {
+          }
+      SHIPPING_STATE:
+        type: {
+          }
+      SHIPPING_POSTAL_CODE:
+        type: {
+          }
+      SHIPPING_COUNTRY:
+        type: {
+          }
+      BILLING_ADDR1:
+        type: {
+          }
+      BILLING_ADDR2:
+        type: {
+          }
+      BILLING_CITY:
+        type: {
+          }
+      BILLING_STATE:
+        type: {
+          }
+      BILLING_POSTAL_CODE:
+        type: {
+          }
+      BILLING_COUNTRY:
+        type: {
+          }
+      GIFT_WRAP:
+        type: {
+          }
+      IS_GIFT:
+        type: {
+          }
+      SPECIAL_INSTRUCTIONS:
+        type: {
+          }
+      REFERENCE_ID:
+        type: {
+          }
+      SSN:
+        type: {
+          }
+      CREATED_AT:
+        type: {
+          }
+      UPDATED_AT:
+        type: {
+          }
+      CANCELLED_AT:
+        type: {
+          }
+      RETURN_WINDOW_DAYS:
+        type: {
+          }
+      VERSION:
+        type: {
+          }

@@ -1,0 +1,32 @@
+tags: CustomMasking
+stages:
+  Stage 1:
+    actors:
+      Input Value:
+        parent: Const
+        in:
+          value:
+            const: null
+            external: value
+            schema: string
+        out:
+          value:
+            schema: string
+      LastNames1:
+        parent: LastNames
+  Stage 2:
+    actors:
+      NotNull1:
+        parent: NotNull
+        condition: result
+        in:
+          value:
+            link: Input Value/value
+      RandomFromCollection1:
+        parent: RandomFromCollection
+        in:
+          collection:
+            link: LastNames1/strings
+        out:
+          value:
+            external: value

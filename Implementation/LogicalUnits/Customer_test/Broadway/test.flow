@@ -1,0 +1,40 @@
+stages:
+  Stage 1:
+    actors:
+      ForLoop1:
+        parent: ForLoop
+        in:
+          from:
+            const: 0
+          to:
+            const: 20
+  Stage 2:
+    actors:
+      Sequence1:
+        parent: Sequence
+        in:
+          sequenceId:
+            const: CUSTOMER_ID_SEQ
+          sequenceInterface:
+            const: D2d_oracle
+          initialValue:
+            const: '100000'
+  Stage 3:
+    actors:
+      Logger1:
+        parent: Logger
+        in:
+          message:
+            const: for loop ${lopp} sequence is ${seq}
+          lopp:
+            link:
+              path: ForLoop1/i
+              iterate: Iterate
+            schema: integer
+            mandatory: false
+            createdBy: message
+          seq:
+            link: Sequence1/value
+            schema: integer
+            mandatory: false
+            createdBy: message

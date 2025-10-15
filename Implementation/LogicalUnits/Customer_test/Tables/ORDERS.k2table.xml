@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TableObject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Name>ORDERS</Name>
+  <ID>tbl_ORDERS</ID>
+  <Columns>
+    <Column name="ORDER_ID" id="ORDER_ID" index="0" datatype="REAL" mandatory="true" />
+    <Column name="CUSTOMER_ID" id="CUSTOMER_ID" index="1" datatype="REAL" />
+    <Column name="ORDER_TS" id="ORDER_TS" index="2" datatype="DATETIME" />
+    <Column name="ORDER_TS_TZ" id="ORDER_TS_TZ" index="3" datatype="TEXT" />
+    <Column name="ORDER_DATE" id="ORDER_DATE" index="4" datatype="DATETIME" />
+    <Column name="AMOUNT" id="AMOUNT" index="5" datatype="REAL" />
+    <Column name="TAX_AMOUNT" id="TAX_AMOUNT" index="6" datatype="REAL" />
+    <Column name="DISCOUNT_AMOUNT" id="DISCOUNT_AMOUNT" index="7" datatype="REAL" />
+    <Column name="SHIPPING_FEE" id="SHIPPING_FEE" index="8" datatype="REAL" />
+    <Column name="CURRENCY" id="CURRENCY" index="9" datatype="TEXT" />
+    <Column name="STATUS" id="STATUS" index="10" datatype="TEXT" />
+    <Column name="PAYMENT_METHOD" id="PAYMENT_METHOD" index="11" datatype="TEXT" />
+    <Column name="CARD_BRAND" id="CARD_BRAND" index="12" datatype="TEXT" />
+    <Column name="CARD_LAST4" id="CARD_LAST4" index="13" datatype="TEXT" />
+    <Column name="CARD_BIN" id="CARD_BIN" index="14" datatype="TEXT" />
+    <Column name="CARD_EXP_MONTH" id="CARD_EXP_MONTH" index="15" datatype="REAL" />
+    <Column name="CARD_EXP_YEAR" id="CARD_EXP_YEAR" index="16" datatype="REAL" />
+    <Column name="IP_ADDRESS" id="IP_ADDRESS" index="17" datatype="TEXT" />
+    <Column name="DEVICE_ID" id="DEVICE_ID" index="18" datatype="TEXT" />
+    <Column name="DEVICE_FINGERPRINT" id="DEVICE_FINGERPRINT" index="19" datatype="TEXT" />
+    <Column name="USER_AGENT" id="USER_AGENT" index="20" datatype="TEXT" />
+    <Column name="CHANNEL" id="CHANNEL" index="21" datatype="TEXT" />
+    <Column name="PROMO_CODE" id="PROMO_CODE" index="22" datatype="TEXT" />
+    <Column name="AFFILIATE_ID" id="AFFILIATE_ID" index="23" datatype="TEXT" />
+    <Column name="MERCHANT_ID" id="MERCHANT_ID" index="24" datatype="TEXT" />
+    <Column name="STORE_ID" id="STORE_ID" index="25" datatype="TEXT" />
+    <Column name="ITEMS_COUNT" id="ITEMS_COUNT" index="26" datatype="REAL" />
+    <Column name="FRAUD_SCORE" id="FRAUD_SCORE" index="27" datatype="REAL" />
+    <Column name="GEO_LAT" id="GEO_LAT" index="28" datatype="REAL" />
+    <Column name="GEO_LON" id="GEO_LON" index="29" datatype="REAL" />
+    <Column name="SHIPPING_ADDR1" id="SHIPPING_ADDR1" index="30" datatype="TEXT" />
+    <Column name="SHIPPING_ADDR2" id="SHIPPING_ADDR2" index="31" datatype="TEXT" />
+    <Column name="SHIPPING_CITY" id="SHIPPING_CITY" index="32" datatype="TEXT" />
+    <Column name="SHIPPING_STATE" id="SHIPPING_STATE" index="33" datatype="TEXT" />
+    <Column name="SHIPPING_POSTAL_CODE" id="SHIPPING_POSTAL_CODE" index="34" datatype="TEXT" />
+    <Column name="SHIPPING_COUNTRY" id="SHIPPING_COUNTRY" index="35" datatype="TEXT" />
+    <Column name="BILLING_ADDR1" id="BILLING_ADDR1" index="36" datatype="TEXT" />
+    <Column name="BILLING_ADDR2" id="BILLING_ADDR2" index="37" datatype="TEXT" />
+    <Column name="BILLING_CITY" id="BILLING_CITY" index="38" datatype="TEXT" />
+    <Column name="BILLING_STATE" id="BILLING_STATE" index="39" datatype="TEXT" />
+    <Column name="BILLING_POSTAL_CODE" id="BILLING_POSTAL_CODE" index="40" datatype="TEXT" />
+    <Column name="BILLING_COUNTRY" id="BILLING_COUNTRY" index="41" datatype="TEXT" />
+    <Column name="GIFT_WRAP" id="GIFT_WRAP" index="42" datatype="TEXT" />
+    <Column name="IS_GIFT" id="IS_GIFT" index="43" datatype="TEXT" />
+    <Column name="SPECIAL_INSTRUCTIONS" id="SPECIAL_INSTRUCTIONS" index="44" datatype="BLOB" />
+    <Column name="REFERENCE_ID" id="REFERENCE_ID" index="45" datatype="TEXT" />
+    <Column name="SSN" id="SSN" index="46" datatype="TEXT" />
+    <Column name="CREATED_AT" id="CREATED_AT" index="47" datatype="DATETIME" />
+    <Column name="UPDATED_AT" id="UPDATED_AT" index="48" datatype="DATETIME" />
+    <Column name="CANCELLED_AT" id="CANCELLED_AT" index="49" datatype="DATETIME" />
+    <Column name="RETURN_WINDOW_DAYS" id="RETURN_WINDOW_DAYS" index="50" datatype="REAL" />
+    <Column name="VERSION" id="VERSION" index="51" datatype="REAL" />
+  </Columns>
+  <IndexesList>
+    <Index id="1" pk="true" unique="true" instanceOnly="true" columnsIdsList="ORDER_ID" />
+  </IndexesList>
+  <EnrichmentList>
+  </EnrichmentList>
+  <LazyDataUpdate syncMethod="Inherited" performEvery="1.00:00:00">
+    <DecisionFunction></DecisionFunction>
+  </LazyDataUpdate>
+  <TriggersList>
+  </TriggersList>
+  <BasedOn>
+    <Source interface="D2d_oracle" schema="CUSTOMER" table="ORDERS" timestamp="2025-09-29">
+      <ColumnsList>ORDER_ID,CUSTOMER_ID,ORDER_TS,ORDER_TS_TZ,ORDER_DATE,AMOUNT,TAX_AMOUNT,DISCOUNT_AMOUNT,SHIPPING_FEE,CURRENCY,STATUS,PAYMENT_METHOD,CARD_BRAND,CARD_LAST4,CARD_BIN,CARD_EXP_MONTH,CARD_EXP_YEAR,IP_ADDRESS,DEVICE_ID,DEVICE_FINGERPRINT,USER_AGENT,CHANNEL,PROMO_CODE,AFFILIATE_ID,MERCHANT_ID,STORE_ID,ITEMS_COUNT,FRAUD_SCORE,GEO_LAT,GEO_LON,SHIPPING_ADDR1,SHIPPING_ADDR2,SHIPPING_CITY,SHIPPING_STATE,SHIPPING_POSTAL_CODE,SHIPPING_COUNTRY,BILLING_ADDR1,BILLING_ADDR2,BILLING_CITY,BILLING_STATE,BILLING_POSTAL_CODE,BILLING_COUNTRY,GIFT_WRAP,IS_GIFT,SPECIAL_INSTRUCTIONS,REFERENCE_ID,SSN,CREATED_AT,UPDATED_AT,CANCELLED_AT,RETURN_WINDOW_DAYS,VERSION</ColumnsList>
+    </Source>
+  </BasedOn>
+</TableObject>

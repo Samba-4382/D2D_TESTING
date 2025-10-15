@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<VirtualDB xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" version="">
+  <Name>vdb</Name>
+  <RootView>Customers_clone</RootView>
+  <CacheLocationType>Default</CacheLocationType>
+  <LuLazyDataUpdate syncMethod="None" performEvery="1.00:00:00" syncTimeout="0">
+  	<DecisionFunction></DecisionFunction>
+  </LuLazyDataUpdate>
+  <EventsList>
+  </EventsList>
+  <IidFinderProp enabled="false">
+    <NumberOfPartitions>100</NumberOfPartitions>
+    <NumberOfJobs>50</NumberOfJobs>
+  </IidFinderProp>
+  <Tables>
+	 <Table>CUSTOMERS</Table>
+	 <Table>EVENTS</Table>
+	 <Table>ORDERS</Table>
+	 <Table>Customers_clone</Table>
+  </Tables>
+  <TablesProperties>
+	 <TableProperties name="CUSTOMERS">
+      <Populations>
+        <Population name="population.flow" order="4" disabled="false" populationType="FLOW" />
+      </Populations>
+    </TableProperties>
+	 <TableProperties name="EVENTS">
+      <Populations>
+        <Population name="population.flow" order="5" disabled="false" populationType="FLOW" />
+      </Populations>
+    </TableProperties>
+	 <TableProperties name="ORDERS">
+      <Populations>
+        <Population name="population.flow" order="5" disabled="false" populationType="FLOW" />
+      </Populations>
+    </TableProperties>
+	 <TableProperties name="Customers_clone">
+      <Populations>
+        <Population name="Customers_clone.flow" order="3" disabled="false" populationType="FLOW" />
+      </Populations>
+    </TableProperties>
+  </TablesProperties>
+  <EnrichmentsOrderList>
+  </EnrichmentsOrderList>
+  <ReferencesList>
+  </ReferencesList>
+  <Relations />
+  <DatabaseRelations>
+	  <Relation>
+        <From tableType="TableObject" table="CUSTOMERS" column="CUSTOMER_ID" columnId="CUSTOMER_ID" />
+        <To tableType="TableObject" table="EVENTS" populationObjectName="population.flow" column="CUSTOMER_ID" columnId="CUSTOMER_ID" />
+      </Relation>
+	  <Relation>
+        <From tableType="TableObject" table="CUSTOMERS" column="CUSTOMER_ID" columnId="CUSTOMER_ID" />
+        <To tableType="TableObject" table="ORDERS" populationObjectName="population.flow" column="CUSTOMER_ID" columnId="CUSTOMER_ID" />
+      </Relation>
+	  <Relation>
+        <From tableType="TableObject" table="Customers_clone" column="CUSTOMER_ID" columnId="CUSTOMER_ID" />
+        <To tableType="TableObject" table="CUSTOMERS" populationObjectName="population.flow" column="CUSTOMER_ID" columnId="CUSTOMER_ID" />
+      </Relation>
+  </DatabaseRelations>
+  <DiagramGraph>
+    <Graph name="vdb.k2vdb.xml">
+      <Node name="CUSTOMERS" pos="2062 477" viewType="Table" />
+      <Node name="EVENTS" pos="2401 573" viewType="Table" />
+      <Node name="ORDERS" pos="2411 309" viewType="Table" />
+      <Node name="Customers_clone" pos="1736 579" viewType="Table" />
+    </Graph>
+  </DiagramGraph>
+</VirtualDB>

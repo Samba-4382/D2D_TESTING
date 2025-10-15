@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DBConn xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xsi:type="DBConnGenericAdoJdbc" name="d2d_postgresql" type="genericdb" version="8.2.0">
+    <JdbcDriverName>PostgreSQL</JdbcDriverName>
+    <Active>true</Active>
+    <ConnectionProperties></ConnectionProperties>
+    <ConnectionStringServerSide>jdbc:postgresql://34.89.246.193:15432/d2d?stringtype=unspecified</ConnectionStringServerSide>
+    <PortNum>15432</PortNum>
+    <IsCustomConnectionStringServerSide>false</IsCustomConnectionStringServerSide>
+    <MinConnectionsNumber>0</MinConnectionsNumber>
+    <MaxConnectionsNumber>60</MaxConnectionsNumber>
+    <UseSelectAsteriskInAutoCreatedQueries>true</UseSelectAsteriskInAutoCreatedQueries>
+    <AutomaticMetadataLoading>false</AutomaticMetadataLoading>
+    <OfflineMode>true</OfflineMode>
+    <DataSource>34.89.246.193</DataSource>
+    <DataBase>d2d</DataBase>
+    <UserId>postgres</UserId>
+    <Password>~encs2~k3j3YNUUkA6wOGKlO26brbTdgnyaJ/R2ui7X3NNKmyMBZ1F0U4sFyQ==</Password>
+    <Certificate></Certificate>
+    <SchemaFilter></SchemaFilter>
+    <CommandList></CommandList>
+</DBConn>

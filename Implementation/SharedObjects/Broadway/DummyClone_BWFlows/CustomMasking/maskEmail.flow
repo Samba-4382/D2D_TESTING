@@ -1,0 +1,128 @@
+tags: DummyClone_BWFlows
+stages:
+  Stage 1:
+    actors:
+      JavaScript1:
+        parent: JavaScript
+        in:
+          script:
+            const: flowArgs.record;
+        out:
+          result:
+            schema: '#ref'
+  Stage 2:
+    actors:
+      RandomEmail1:
+        parent: RandomEmail
+        in:
+          firstName:
+            link: JavaScript1/result/FIRST_NAME
+          lastName:
+            link: JavaScript1/result/LAST_NAME
+        out:
+          value:
+            external: value
+schemas:
+  JavaScript1.out.result:
+    type: object
+    properties:
+      CUSTOMER_ID:
+        type: integer
+      FIRST_NAME:
+        type: string
+      MIDDLE_NAME:
+        type: string
+      LAST_NAME:
+        type: string
+      EMAIL:
+        type: string
+      ALT_EMAIL: {
+        }
+      PHONE:
+        type: string
+      ALT_PHONE: {
+        }
+      SSN:
+        type: string
+      DATE_OF_BIRTH:
+        type: date
+      ADDRESS_LINE1: {
+        }
+      ADDRESS_LINE2: {
+        }
+      CITY:
+        type: string
+      STATE_PROVINCE: {
+        }
+      POSTAL_CODE: {
+        }
+      COUNTRY:
+        type: string
+      GENDER: {
+        }
+      MARITAL_STATUS: {
+        }
+      NATIONAL_ID: {
+        }
+      PASSPORT_NO: {
+        }
+      SIGNUP_DATE: {
+        }
+      LAST_LOGIN_TS: {
+        }
+      LAST_LOGIN_TZ: {
+        }
+      BALANCE: {
+        }
+      CREDIT_LIMIT: {
+        }
+      RISK_SCORE: {
+        }
+      LOYALTY_POINTS: {
+        }
+      IS_VIP: {
+        }
+      PREFERRED_LANGUAGE: {
+        }
+      TIMEZONE: {
+        }
+      MARKETING_OPT_IN: {
+        }
+      COMM_CHANNEL: {
+        }
+      AVATAR_RAW: {
+        }
+      PROFILE_BLOB: {
+        }
+      NOTES: {
+        }
+      PREFERENCES_JSON: {
+        }
+      HOME_LAT: {
+        }
+      HOME_LON: {
+        }
+      FAVORITE_NUMBER: {
+        }
+      SMALL_FLAG: {
+        }
+      FLOAT_SCORE: {
+        }
+      DOUBLE_SCORE: {
+        }
+      HEIGHT_CM: {
+        }
+      WEIGHT_KG: {
+        }
+      CHILDREN_COUNT: {
+        }
+      CREATED_AT:
+        type: date
+      UPDATED_AT: {
+        }
+      VALID_FROM: {
+        }
+      VALID_TO: {
+        }
+      ROW_VERSION: {
+        }

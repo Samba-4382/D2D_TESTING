@@ -1,0 +1,80 @@
+stages:
+  Input:
+    actors:
+      PopulationArgs:
+        parent: PopulationArgs
+        readonly: true
+        out:
+          parent_rows:
+            schema: '#ref'
+      SyncDeleteMode:
+        parent: SyncDeleteMode
+        in:
+          interface:
+            schema: any
+          table:
+            const: null
+            external: table
+  Source:
+    actors:
+      Split1:
+        parent: Split
+        in:
+          delimiter:
+            const: _
+          string:
+            link: PopulationArgs/iid
+  Stage 1:
+    actors:
+      JavaScript1:
+        parent: JavaScript
+        in:
+          script:
+            const: input[1];
+          input:
+            link: Split1/strings
+            schema: '#ref'
+            mandatory: false
+        out:
+          result:
+            schema: string
+  LU Table:
+    last: 1
+    actors:
+      Customers_clone:
+        parent: DbLoad
+        in:
+          interface:
+            const: fabric
+          schema:
+            const: Customer_test
+          table:
+            const: CUSTOMERS_CLONE
+          fields:
+            const:
+            - CUSTOMER_ID
+            - CLONE_ID
+          keys:
+            const: null
+          CUSTOMER_ID:
+            link:
+              path: Split1/strings
+              iterate: First
+            schema: string
+          CLONE_ID:
+            link: JavaScript1/result
+            schema: string
+  Post Load: {
+    }
+schemas:
+  PopulationArgs.out.parent_rows:
+    type: array
+    items:
+      type: object
+      properties:
+        __parent__.1:
+          type: string
+  JavaScript1.in.input:
+    type: array
+    items:
+      type: string

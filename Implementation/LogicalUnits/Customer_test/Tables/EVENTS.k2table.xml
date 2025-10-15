@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TableObject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Name>EVENTS</Name>
+  <ID>tbl_EVENTS</ID>
+  <Columns>
+    <Column name="EVENT_ID" id="EVENT_ID" index="0" datatype="REAL" mandatory="true" />
+    <Column name="CUSTOMER_ID" id="CUSTOMER_ID" index="1" datatype="REAL" />
+    <Column name="SESSION_ID" id="SESSION_ID" index="2" datatype="TEXT" />
+    <Column name="EVENT_TS" id="EVENT_TS" index="3" datatype="DATETIME" />
+    <Column name="EVENT_TS_TZ" id="EVENT_TS_TZ" index="4" datatype="TEXT" />
+    <Column name="EVENT_TYPE" id="EVENT_TYPE" index="5" datatype="TEXT" />
+    <Column name="SUBTYPE" id="SUBTYPE" index="6" datatype="TEXT" />
+    <Column name="PAGE_URL" id="PAGE_URL" index="7" datatype="TEXT" />
+    <Column name="REFERRER_URL" id="REFERRER_URL" index="8" datatype="TEXT" />
+    <Column name="APP_VERSION" id="APP_VERSION" index="9" datatype="TEXT" />
+    <Column name="OS_NAME" id="OS_NAME" index="10" datatype="TEXT" />
+    <Column name="OS_VERSION" id="OS_VERSION" index="11" datatype="TEXT" />
+    <Column name="DEVICE_MODEL" id="DEVICE_MODEL" index="12" datatype="TEXT" />
+    <Column name="DEVICE_VENDOR" id="DEVICE_VENDOR" index="13" datatype="TEXT" />
+    <Column name="BROWSER_NAME" id="BROWSER_NAME" index="14" datatype="TEXT" />
+    <Column name="BROWSER_VERSION" id="BROWSER_VERSION" index="15" datatype="TEXT" />
+    <Column name="COUNTRY" id="COUNTRY" index="16" datatype="TEXT" />
+    <Column name="REGION" id="REGION" index="17" datatype="TEXT" />
+    <Column name="CITY" id="CITY" index="18" datatype="TEXT" />
+    <Column name="ZIP" id="ZIP" index="19" datatype="TEXT" />
+    <Column name="LATITUDE" id="LATITUDE" index="20" datatype="REAL" />
+    <Column name="LONGITUDE" id="LONGITUDE" index="21" datatype="REAL" />
+    <Column name="ACCURACY_METERS" id="ACCURACY_METERS" index="22" datatype="REAL" />
+    <Column name="IS_VPN" id="IS_VPN" index="23" datatype="TEXT" />
+    <Column name="IS_MOBILE" id="IS_MOBILE" index="24" datatype="TEXT" />
+    <Column name="NETWORK_CARRIER" id="NETWORK_CARRIER" index="25" datatype="TEXT" />
+    <Column name="CONNECTION_TYPE" id="CONNECTION_TYPE" index="26" datatype="TEXT" />
+    <Column name="LANGUAGE" id="LANGUAGE" index="27" datatype="TEXT" />
+    <Column name="SCREEN_WIDTH" id="SCREEN_WIDTH" index="28" datatype="REAL" />
+    <Column name="SCREEN_HEIGHT" id="SCREEN_HEIGHT" index="29" datatype="REAL" />
+    <Column name="COLOR_DEPTH" id="COLOR_DEPTH" index="30" datatype="REAL" />
+    <Column name="TIME_ON_PAGE_MS" id="TIME_ON_PAGE_MS" index="31" datatype="REAL" />
+    <Column name="CLICK_COUNT" id="CLICK_COUNT" index="32" datatype="REAL" />
+    <Column name="SCROLL_DEPTH_PCT" id="SCROLL_DEPTH_PCT" index="33" datatype="REAL" />
+    <Column name="ERROR_CODE" id="ERROR_CODE" index="34" datatype="TEXT" />
+    <Column name="ERROR_MESSAGE" id="ERROR_MESSAGE" index="35" datatype="TEXT" />
+    <Column name="EXCEPTION_CLASS" id="EXCEPTION_CLASS" index="36" datatype="TEXT" />
+    <Column name="EXPERIMENT_ID" id="EXPERIMENT_ID" index="37" datatype="TEXT" />
+    <Column name="VARIANT_ID" id="VARIANT_ID" index="38" datatype="TEXT" />
+    <Column name="SESSION_START_TS" id="SESSION_START_TS" index="39" datatype="DATETIME" />
+    <Column name="SESSION_END_TS" id="SESSION_END_TS" index="40" datatype="DATETIME" />
+    <Column name="SESSION_DURATION_MS" id="SESSION_DURATION_MS" index="41" datatype="REAL" />
+    <Column name="ATTRIBUTES_JSON" id="ATTRIBUTES_JSON" index="42" datatype="BLOB" />
+    <Column name="HEADERS_CLOB" id="HEADERS_CLOB" index="43" datatype="BLOB" />
+    <Column name="PAYLOAD_BLOB" id="PAYLOAD_BLOB" index="44" datatype="BLOB" />
+    <Column name="RAW_SIG" id="RAW_SIG" index="45" datatype="BLOB" />
+    <Column name="INGESTION_TS" id="INGESTION_TS" index="46" datatype="DATETIME" />
+    <Column name="PRODUCER" id="PRODUCER" index="47" datatype="TEXT" />
+    <Column name="CONSUMER" id="CONSUMER" index="48" datatype="TEXT" />
+    <Column name="PARTITION_KEY" id="PARTITION_KEY" index="49" datatype="TEXT" />
+    <Column name="OFFSET_NUM" id="OFFSET_NUM" index="50" datatype="REAL" />
+    <Column name="SSN" id="SSN" index="51" datatype="TEXT" />
+  </Columns>
+  <IndexesList>
+    <Index id="1" pk="true" unique="true" instanceOnly="true" columnsIdsList="EVENT_ID" />
+  </IndexesList>
+  <EnrichmentList>
+  </EnrichmentList>
+  <LazyDataUpdate syncMethod="Inherited" performEvery="1.00:00:00">
+    <DecisionFunction></DecisionFunction>
+  </LazyDataUpdate>
+  <TriggersList>
+  </TriggersList>
+  <BasedOn>
+    <Source interface="D2d_oracle" schema="CUSTOMER" table="EVENTS" timestamp="2025-09-29">
+      <ColumnsList>EVENT_ID,CUSTOMER_ID,SESSION_ID,EVENT_TS,EVENT_TS_TZ,EVENT_TYPE,SUBTYPE,PAGE_URL,REFERRER_URL,APP_VERSION,OS_NAME,OS_VERSION,DEVICE_MODEL,DEVICE_VENDOR,BROWSER_NAME,BROWSER_VERSION,COUNTRY,REGION,CITY,ZIP,LATITUDE,LONGITUDE,ACCURACY_METERS,IS_VPN,IS_MOBILE,NETWORK_CARRIER,CONNECTION_TYPE,LANGUAGE,SCREEN_WIDTH,SCREEN_HEIGHT,COLOR_DEPTH,TIME_ON_PAGE_MS,CLICK_COUNT,SCROLL_DEPTH_PCT,ERROR_CODE,ERROR_MESSAGE,EXCEPTION_CLASS,EXPERIMENT_ID,VARIANT_ID,SESSION_START_TS,SESSION_END_TS,SESSION_DURATION_MS,ATTRIBUTES_JSON,HEADERS_CLOB,PAYLOAD_BLOB,RAW_SIG,INGESTION_TS,PRODUCER,CONSUMER,PARTITION_KEY,OFFSET_NUM,SSN</ColumnsList>
+    </Source>
+  </BasedOn>
+</TableObject>

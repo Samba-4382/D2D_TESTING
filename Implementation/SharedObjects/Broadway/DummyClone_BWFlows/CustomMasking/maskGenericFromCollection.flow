@@ -1,0 +1,99 @@
+tags: CustomMasking
+stages:
+  Stage 1:
+    actors:
+      Collection:
+        parent: Const
+        in:
+          value:
+            const: null
+            external: collection
+            schema: string
+        out:
+          value:
+            schema: string
+      Input value:
+        parent: Const
+        in:
+          value:
+            const: null
+            external: value
+        out:
+          value:
+            schema: integer
+  Stage 2:
+    actors:
+      MTableRandom1:
+        parent: MTableRandom
+        in:
+          mtable:
+            const: null
+            link: Collection/value
+        out:
+          result:
+            schema: '#ref'
+  Stage 3:
+    dependsOn: Stage 2
+    actors:
+      JavaScript1:
+        parent: JavaScript
+        in:
+          script:
+            const: |-
+              var firstValue = randFromCollection[0];
+              firstValue;
+          randFromCollection:
+            link: MTableRandom1/result
+            schema: '#ref'
+            mandatory: false
+        out:
+          result:
+            external: result
+            schema: string
+    split: '--------------------'
+  Stage 4:
+    dependsOn: Stage 2
+    actors:
+      EqualsIgnoreCase1:
+        parent: EqualsIgnoreCase
+        condition: result
+        in:
+          b:
+            const: address
+            schema: string
+          a:
+            link: Collection/value
+      JavaScript3:
+        parent: JavaScript
+        in:
+          script:
+            const: |-
+              var firstValue = randFromCollection[0];
+
+              var randomNumber = Math.floor(Math.random() * (9999 - 1 + 1)) + 1;
+
+              randomNumber+" "+firstValue;
+          randFromCollection:
+            link: MTableRandom1/result
+            schema: '#ref'
+            mandatory: false
+        out:
+          result:
+            external: result
+            schema: string
+schemas:
+  MTableRandom1.out.result:
+    type: object
+    properties:
+      zipcode:
+        type: string
+  JavaScript1.in.randFromCollection:
+    type: object
+    properties:
+      zipcode:
+        type: string
+  JavaScript3.in.randFromCollection:
+    type: object
+    properties:
+      zipcode:
+        type: string

@@ -1,0 +1,1745 @@
+tags: CustomClonning
+stages:
+  Stage 1:
+    actors:
+      Fabricselect from customer:
+        parent: DbCommand
+        in:
+          interface:
+            const: fabric
+          sql:
+            const: select * from Customer_test.CUSTOMERS;
+        out:
+          result:
+            schema: '#ref'
+  Stage 7:
+    actors:
+      CatalogMaskingMapper1:
+        parent: CatalogMaskingMapper
+        in:
+          interface:
+            const: POSTGRESQL_ADMIN
+          mtable:
+            schema: any
+          dataPlatform:
+            const: D2d_oracle
+          schema:
+            const: CUSTOMER
+          dataset:
+            const: CUSTOMERS
+          useExecutionId:
+            const: true
+          values:
+            link: Fabricselect from customer/result
+        out:
+          values:
+            schema: '#ref'
+  Stage 8:
+    actors:
+      CustomerSEQ:
+        parent: MaskingSequence
+        in:
+          maskingId:
+            const: CUSTOMER_ID_SEQ
+          interface:
+            const: POSTGRESQL_ADMIN
+          category:
+            const: enable_sequence
+          useExecutionId:
+            const: true
+          sequenceInterface:
+            const: D2d_oracle
+          value:
+            link:
+              path: CatalogMaskingMapper1/values/CUSTOMER_ID
+              iterate: Iterate
+        out:
+          value:
+            schema: integer
+  Stage 2:
+    last: 1
+    actors:
+      ErrorHandler1:
+        parent: ErrorHandler
+        error: result
+        in:
+          config:
+            const:
+            - exceptionKey: com.k2view.fabric.common.io.basic.exception.StandardSqlException
+              conditions:
+                standardType: UNIQUE_CONSTRAINT
+              actions:
+                suppress: true
+                log: true
+                flowName: ''
+                number_of_retries: ''
+                retry_interval: ''
+      Load to target customer:
+        parent: DbLoad
+        in:
+          interface:
+            const: D2d_oracle
+          schema:
+            const: CUSTOMER
+          table:
+            const: CUSTOMERS
+          fields:
+            const:
+            - CUSTOMER_ID
+            - FIRST_NAME
+            - MIDDLE_NAME
+            - LAST_NAME
+            - EMAIL
+            - ALT_EMAIL
+            - PHONE
+            - ALT_PHONE
+            - SSN
+            - DATE_OF_BIRTH
+            - ADDRESS_LINE1
+            - ADDRESS_LINE2
+            - CITY
+            - STATE_PROVINCE
+            - POSTAL_CODE
+            - COUNTRY
+            - GENDER
+            - MARITAL_STATUS
+            - NATIONAL_ID
+            - PASSPORT_NO
+            - SIGNUP_DATE
+            - LAST_LOGIN_TS
+            - LAST_LOGIN_TZ
+            - BALANCE
+            - CREDIT_LIMIT
+            - RISK_SCORE
+            - LOYALTY_POINTS
+            - IS_VIP
+            - PREFERRED_LANGUAGE
+            - TIMEZONE
+            - MARKETING_OPT_IN
+            - COMM_CHANNEL
+            - AVATAR_RAW
+            - PROFILE_BLOB
+            - NOTES
+            - PREFERENCES_JSON
+            - HOME_LAT
+            - HOME_LON
+            - FAVORITE_NUMBER
+            - SMALL_FLAG
+            - FLOAT_SCORE
+            - DOUBLE_SCORE
+            - HEIGHT_CM
+            - WEIGHT_KG
+            - CHILDREN_COUNT
+            - CREATED_AT
+            - UPDATED_AT
+            - VALID_FROM
+            - VALID_TO
+            - ROW_VERSION
+          keys:
+            const:
+            - CUSTOMER_ID
+          dialect:
+            const: oracle
+          CUSTOMER_ID:
+            link: CustomerSEQ/value
+            schema: integer
+            mandatory: false
+            createdBy: schema
+          FIRST_NAME:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          MIDDLE_NAME:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          LAST_NAME:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          EMAIL:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          ALT_EMAIL:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          PHONE:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          ALT_PHONE:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          SSN:
+            schema: string
+            mandatory: false
+            createdBy: schema
+          DATE_OF_BIRTH:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          ADDRESS_LINE1:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          ADDRESS_LINE2:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          CITY:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          STATE_PROVINCE:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          POSTAL_CODE:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          COUNTRY:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          GENDER:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          MARITAL_STATUS:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          NATIONAL_ID:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          PASSPORT_NO:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          SIGNUP_DATE:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          LAST_LOGIN_TS:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          LAST_LOGIN_TZ:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          BALANCE:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          CREDIT_LIMIT:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          RISK_SCORE:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          LOYALTY_POINTS:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          IS_VIP:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          PREFERRED_LANGUAGE:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          TIMEZONE:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          MARKETING_OPT_IN:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          COMM_CHANNEL:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          AVATAR_RAW:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          PROFILE_BLOB:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          NOTES:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          PREFERENCES_JSON:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          HOME_LAT:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          HOME_LON:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          FAVORITE_NUMBER:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          SMALL_FLAG:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          FLOAT_SCORE:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          DOUBLE_SCORE:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          HEIGHT_CM:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          WEIGHT_KG:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          CHILDREN_COUNT:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          CREATED_AT:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          UPDATED_AT:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          VALID_FROM:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          VALID_TO:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          ROW_VERSION:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          params:
+            link:
+              path: CatalogMaskingMapper1/values
+              iterate: Iterate
+  Stage 3:
+    actors:
+      Getdata from orders:
+        parent: DbCommand
+        in:
+          interface:
+            const: fabric
+          sql:
+            const: select * from Customer_test.ORDERS
+        out:
+          result:
+            schema: '#ref'
+  Stage 9:
+    actors:
+      CatalogMaskingMapper2:
+        parent: CatalogMaskingMapper
+        in:
+          interface:
+            const: POSTGRESQL_ADMIN
+          mtable:
+            schema: any
+          dataPlatform:
+            const: D2d_oracle
+          schema:
+            const: CUSTOMER
+          dataset:
+            const: ORDERS
+          useExecutionId:
+            const: true
+          values:
+            link: Getdata from orders/result
+        out:
+          values:
+            schema: '#ref'
+  Stage 11:
+    actors:
+      OrderSEQ:
+        parent: MaskingSequence
+        in:
+          maskingId:
+            const: ORDER_ID_SEQ
+          interface:
+            const: POSTGRESQL_ADMIN
+          category:
+            const: enable_sequence
+          useExecutionId:
+            const: true
+          sequenceInterface:
+            const: D2d_oracle
+          value:
+            link:
+              path: CatalogMaskingMapper2/values/ORDER_ID
+              iterate: Iterate
+        out:
+          value:
+            schema: integer
+      CustomerSEQ1:
+        parent: MaskingSequence
+        in:
+          maskingId:
+            const: CUSTOMER_ID_SEQ
+          interface:
+            const: POSTGRESQL_ADMIN
+          category:
+            const: enable_sequence
+          useExecutionId:
+            const: true
+          sequenceInterface:
+            const: D2d_oracle
+          value:
+            link:
+              path: CatalogMaskingMapper2/values/CUSTOMER_ID
+              iterate: Iterate
+        out:
+          value:
+            schema: string
+  Stage 4:
+    last: 1
+    actors:
+      ErrorHandler2:
+        parent: ErrorHandler
+        error: result
+        in:
+          config:
+            const:
+            - exceptionKey: com.k2view.fabric.common.io.basic.exception.StandardSqlException
+              conditions:
+                standardType: UNIQUE_CONSTRAINT
+              actions:
+                suppress: true
+                log: true
+                flowName: ''
+                number_of_retries: ''
+                retry_interval: ''
+      Load to target orders:
+        parent: DbLoad
+        in:
+          interface:
+            const: D2d_oracle
+          schema:
+            const: CUSTOMER
+          table:
+            const: ORDERS
+          fields:
+            const:
+            - ORDER_ID
+            - CUSTOMER_ID
+            - ORDER_TS
+            - ORDER_TS_TZ
+            - ORDER_DATE
+            - AMOUNT
+            - TAX_AMOUNT
+            - DISCOUNT_AMOUNT
+            - SHIPPING_FEE
+            - CURRENCY
+            - STATUS
+            - PAYMENT_METHOD
+            - CARD_BRAND
+            - CARD_LAST4
+            - CARD_BIN
+            - CARD_EXP_MONTH
+            - CARD_EXP_YEAR
+            - IP_ADDRESS
+            - DEVICE_ID
+            - DEVICE_FINGERPRINT
+            - USER_AGENT
+            - CHANNEL
+            - PROMO_CODE
+            - AFFILIATE_ID
+            - MERCHANT_ID
+            - STORE_ID
+            - ITEMS_COUNT
+            - FRAUD_SCORE
+            - GEO_LAT
+            - GEO_LON
+            - SHIPPING_ADDR1
+            - SHIPPING_ADDR2
+            - SHIPPING_CITY
+            - SHIPPING_STATE
+            - SHIPPING_POSTAL_CODE
+            - SHIPPING_COUNTRY
+            - BILLING_ADDR1
+            - BILLING_ADDR2
+            - BILLING_CITY
+            - BILLING_STATE
+            - BILLING_POSTAL_CODE
+            - BILLING_COUNTRY
+            - GIFT_WRAP
+            - IS_GIFT
+            - SPECIAL_INSTRUCTIONS
+            - REFERENCE_ID
+            - SSN
+            - CREATED_AT
+            - UPDATED_AT
+            - CANCELLED_AT
+            - RETURN_WINDOW_DAYS
+            - VERSION
+          keys:
+            const:
+            - ORDER_ID
+          dialect:
+            const: oracle
+          ORDER_ID:
+            link: OrderSEQ/value
+            schema: integer
+            mandatory: false
+            createdBy: schema
+          CUSTOMER_ID:
+            link: CustomerSEQ1/value
+            schema: string
+            mandatory: false
+            createdBy: schema
+          ORDER_TS:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          ORDER_TS_TZ:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          ORDER_DATE:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          AMOUNT:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          TAX_AMOUNT:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          DISCOUNT_AMOUNT:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          SHIPPING_FEE:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          CURRENCY:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          STATUS:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          PAYMENT_METHOD:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          CARD_BRAND:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          CARD_LAST4:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          CARD_BIN:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          CARD_EXP_MONTH:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          CARD_EXP_YEAR:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          IP_ADDRESS:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          DEVICE_ID:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          DEVICE_FINGERPRINT:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          USER_AGENT:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          CHANNEL:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          PROMO_CODE:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          AFFILIATE_ID:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          MERCHANT_ID:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          STORE_ID:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          ITEMS_COUNT:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          FRAUD_SCORE:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          GEO_LAT:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          GEO_LON:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          SHIPPING_ADDR1:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          SHIPPING_ADDR2:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          SHIPPING_CITY:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          SHIPPING_STATE:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          SHIPPING_POSTAL_CODE:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          SHIPPING_COUNTRY:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          BILLING_ADDR1:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          BILLING_ADDR2:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          BILLING_CITY:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          BILLING_STATE:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          BILLING_POSTAL_CODE:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          BILLING_COUNTRY:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          GIFT_WRAP:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          IS_GIFT:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          SPECIAL_INSTRUCTIONS:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          REFERENCE_ID:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          SSN:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          CREATED_AT:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          UPDATED_AT:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          CANCELLED_AT:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          RETURN_WINDOW_DAYS:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          VERSION:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          params:
+            link:
+              path: CatalogMaskingMapper2/values
+              iterate: Iterate
+  Stage 5:
+    actors:
+      Get Data from Events:
+        parent: DbCommand
+        in:
+          interface:
+            const: fabric
+          sql:
+            const: select * from Customer_test.EVENTS
+        out:
+          result:
+            schema: '#ref'
+  Stage 6:
+    actors:
+      CatalogMaskingMapper3:
+        parent: CatalogMaskingMapper
+        in:
+          interface:
+            const: POSTGRESQL_ADMIN
+          mtable:
+            schema: any
+          dataPlatform:
+            const: D2d_oracle
+          schema:
+            const: CUSTOMER
+          dataset:
+            const: ORDERS
+          useExecutionId:
+            const: true
+          values:
+            link: Get Data from Events/result
+        out:
+          values:
+            schema: '#ref'
+  Stage 12:
+    actors:
+      EventSEQ:
+        parent: MaskingSequence
+        in:
+          maskingId:
+            const: EVENTS_ID_SEQ
+          interface:
+            const: POSTGRESQL_ADMIN
+          category:
+            const: enable_sequence
+          useExecutionId:
+            const: true
+          sequenceInterface:
+            const: D2d_oracle
+          value:
+            link:
+              path: CatalogMaskingMapper3/values/EVENT_ID
+              iterate: Iterate
+        out:
+          value:
+            schema: integer
+      CustomerSEQ2:
+        parent: MaskingSequence
+        in:
+          maskingId:
+            const: CUSTOMER_ID_SEQ
+          interface:
+            const: POSTGRESQL_ADMIN
+          category:
+            const: enable_sequence
+          useExecutionId:
+            const: true
+          sequenceInterface:
+            const: D2d_oracle
+          value:
+            link:
+              path: CatalogMaskingMapper3/values/CUSTOMER_ID
+              iterate: Iterate
+        out:
+          value:
+            schema: string
+  Stage 10:
+    actors:
+      ErrorHandler3:
+        parent: ErrorHandler
+        error: result
+        in:
+          config:
+            const:
+            - exceptionKey: com.k2view.fabric.common.io.basic.exception.StandardSqlException
+              conditions:
+                standardType: UNIQUE_CONSTRAINT
+              actions:
+                suppress: true
+                log: true
+                flowName: ''
+                number_of_retries: ''
+                retry_interval: ''
+      Load to target Events:
+        parent: DbLoad
+        in:
+          interface:
+            const: D2d_oracle
+          schema:
+            const: CUSTOMER
+          table:
+            const: EVENTS
+          fields:
+            const:
+            - EVENT_ID
+            - CUSTOMER_ID
+            - SESSION_ID
+            - EVENT_TS
+            - EVENT_TS_TZ
+            - EVENT_TYPE
+            - SUBTYPE
+            - PAGE_URL
+            - REFERRER_URL
+            - APP_VERSION
+            - OS_NAME
+            - OS_VERSION
+            - DEVICE_MODEL
+            - DEVICE_VENDOR
+            - BROWSER_NAME
+            - BROWSER_VERSION
+            - COUNTRY
+            - REGION
+            - CITY
+            - ZIP
+            - LATITUDE
+            - LONGITUDE
+            - ACCURACY_METERS
+            - IS_VPN
+            - IS_MOBILE
+            - NETWORK_CARRIER
+            - CONNECTION_TYPE
+            - LANGUAGE
+            - SCREEN_WIDTH
+            - SCREEN_HEIGHT
+            - COLOR_DEPTH
+            - TIME_ON_PAGE_MS
+            - CLICK_COUNT
+            - SCROLL_DEPTH_PCT
+            - ERROR_CODE
+            - ERROR_MESSAGE
+            - EXCEPTION_CLASS
+            - EXPERIMENT_ID
+            - VARIANT_ID
+            - SESSION_START_TS
+            - SESSION_END_TS
+            - SESSION_DURATION_MS
+            - ATTRIBUTES_JSON
+            - HEADERS_CLOB
+            - PAYLOAD_BLOB
+            - RAW_SIG
+            - INGESTION_TS
+            - PRODUCER
+            - CONSUMER
+            - PARTITION_KEY
+            - OFFSET_NUM
+            - SSN
+          keys:
+            const:
+            - EVENT_ID
+          dialect:
+            const: oracle
+          EVENT_ID:
+            link: EventSEQ/value
+            schema: integer
+            mandatory: false
+            createdBy: schema
+          CUSTOMER_ID:
+            link: CustomerSEQ2/value
+            schema: string
+            mandatory: false
+            createdBy: schema
+          SESSION_ID:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          EVENT_TS:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          EVENT_TS_TZ:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          EVENT_TYPE:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          SUBTYPE:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          PAGE_URL:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          REFERRER_URL:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          APP_VERSION:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          OS_NAME:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          OS_VERSION:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          DEVICE_MODEL:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          DEVICE_VENDOR:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          BROWSER_NAME:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          BROWSER_VERSION:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          COUNTRY:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          REGION:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          CITY:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          ZIP:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          LATITUDE:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          LONGITUDE:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          ACCURACY_METERS:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          IS_VPN:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          IS_MOBILE:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          NETWORK_CARRIER:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          CONNECTION_TYPE:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          LANGUAGE:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          SCREEN_WIDTH:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          SCREEN_HEIGHT:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          COLOR_DEPTH:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          TIME_ON_PAGE_MS:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          CLICK_COUNT:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          SCROLL_DEPTH_PCT:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          ERROR_CODE:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          ERROR_MESSAGE:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          EXCEPTION_CLASS:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          EXPERIMENT_ID:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          VARIANT_ID:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          SESSION_START_TS:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          SESSION_END_TS:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          SESSION_DURATION_MS:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          ATTRIBUTES_JSON:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          HEADERS_CLOB:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          PAYLOAD_BLOB:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          RAW_SIG:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          INGESTION_TS:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          PRODUCER:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          CONSUMER:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          PARTITION_KEY:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          OFFSET_NUM:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          SSN:
+            schema: any
+            mandatory: false
+            createdBy: schema
+          params:
+            link:
+              path: CatalogMaskingMapper3/values
+              iterate: Iterate
+schemas:
+  Fabricselect from customer.out.result:
+    type: array
+    items:
+      type: object
+      properties:
+        CUSTOMER_ID:
+          type: number
+        FIRST_NAME:
+          type: string
+        MIDDLE_NAME:
+          type: string
+        LAST_NAME:
+          type: string
+        EMAIL:
+          type: string
+        ALT_EMAIL:
+          type: string
+        PHONE:
+          type: string
+        ALT_PHONE:
+          type: string
+        SSN:
+          type: string
+        DATE_OF_BIRTH:
+          type: date
+        ADDRESS_LINE1:
+          type: string
+        ADDRESS_LINE2:
+          type: string
+        CITY:
+          type: string
+        STATE_PROVINCE:
+          type: string
+        POSTAL_CODE:
+          type: string
+        COUNTRY:
+          type: string
+        GENDER:
+          type: string
+        MARITAL_STATUS:
+          type: string
+        NATIONAL_ID:
+          type: string
+        PASSPORT_NO:
+          type: string
+        SIGNUP_DATE:
+          type: date
+        LAST_LOGIN_TS:
+          type: date
+        LAST_LOGIN_TZ:
+          type: string
+        BALANCE:
+          type: number
+        CREDIT_LIMIT:
+          type: number
+        RISK_SCORE:
+          type: number
+        LOYALTY_POINTS:
+          type: number
+        IS_VIP:
+          type: string
+        PREFERRED_LANGUAGE:
+          type: string
+        TIMEZONE:
+          type: string
+        MARKETING_OPT_IN:
+          type: string
+        COMM_CHANNEL:
+          type: string
+        AVATAR_RAW: {
+          }
+        PROFILE_BLOB: {
+          }
+        NOTES: {
+          }
+        PREFERENCES_JSON: {
+          }
+        HOME_LAT:
+          type: number
+        HOME_LON:
+          type: number
+        FAVORITE_NUMBER:
+          type: number
+        SMALL_FLAG:
+          type: number
+        FLOAT_SCORE:
+          type: string
+        DOUBLE_SCORE:
+          type: string
+        HEIGHT_CM:
+          type: number
+        WEIGHT_KG:
+          type: number
+        CHILDREN_COUNT:
+          type: number
+        CREATED_AT:
+          type: date
+        UPDATED_AT:
+          type: date
+        VALID_FROM:
+          type: date
+        VALID_TO:
+          type: date
+        ROW_VERSION:
+          type: number
+  CatalogMaskingMapper1.out.values:
+    type: array
+    items:
+      type: object
+      properties:
+        CUSTOMER_ID:
+          type: number
+        FIRST_NAME:
+          type: string
+        MIDDLE_NAME:
+          type: string
+        LAST_NAME:
+          type: string
+        EMAIL:
+          type: string
+        ALT_EMAIL:
+          type: string
+        PHONE:
+          type: string
+        ALT_PHONE:
+          type: string
+        SSN:
+          type: string
+        DATE_OF_BIRTH:
+          type: date
+        ADDRESS_LINE1:
+          type: string
+        ADDRESS_LINE2:
+          type: string
+        CITY:
+          type: string
+        STATE_PROVINCE:
+          type: string
+        POSTAL_CODE:
+          type: string
+        COUNTRY:
+          type: string
+        GENDER:
+          type: string
+        MARITAL_STATUS:
+          type: string
+        NATIONAL_ID:
+          type: string
+        PASSPORT_NO:
+          type: string
+        SIGNUP_DATE:
+          type: date
+        LAST_LOGIN_TS:
+          type: date
+        LAST_LOGIN_TZ:
+          type: string
+        BALANCE:
+          type: number
+        CREDIT_LIMIT:
+          type: number
+        RISK_SCORE:
+          type: number
+        LOYALTY_POINTS:
+          type: number
+        IS_VIP:
+          type: string
+        PREFERRED_LANGUAGE:
+          type: string
+        TIMEZONE:
+          type: string
+        MARKETING_OPT_IN:
+          type: string
+        COMM_CHANNEL:
+          type: string
+        AVATAR_RAW: {
+          }
+        PROFILE_BLOB: {
+          }
+        NOTES: {
+          }
+        PREFERENCES_JSON: {
+          }
+        HOME_LAT:
+          type: number
+        HOME_LON:
+          type: number
+        FAVORITE_NUMBER:
+          type: number
+        SMALL_FLAG:
+          type: number
+        FLOAT_SCORE:
+          type: string
+        DOUBLE_SCORE:
+          type: string
+        HEIGHT_CM:
+          type: number
+        WEIGHT_KG:
+          type: number
+        CHILDREN_COUNT:
+          type: number
+        CREATED_AT:
+          type: date
+        UPDATED_AT:
+          type: date
+        VALID_FROM:
+          type: date
+        VALID_TO:
+          type: date
+        ROW_VERSION:
+          type: number
+  Getdata from orders.out.result:
+    type: array
+    items:
+      type: object
+      properties:
+        ORDER_ID:
+          type: number
+        CUSTOMER_ID:
+          type: number
+        ORDER_TS:
+          type: date
+        ORDER_TS_TZ:
+          type: string
+        ORDER_DATE:
+          type: date
+        AMOUNT:
+          type: number
+        TAX_AMOUNT:
+          type: number
+        DISCOUNT_AMOUNT:
+          type: number
+        SHIPPING_FEE:
+          type: number
+        CURRENCY:
+          type: string
+        STATUS:
+          type: string
+        PAYMENT_METHOD:
+          type: string
+        CARD_BRAND:
+          type: string
+        CARD_LAST4:
+          type: string
+        CARD_BIN:
+          type: string
+        CARD_EXP_MONTH:
+          type: number
+        CARD_EXP_YEAR:
+          type: number
+        IP_ADDRESS:
+          type: string
+        DEVICE_ID:
+          type: string
+        DEVICE_FINGERPRINT:
+          type: string
+        USER_AGENT:
+          type: string
+        CHANNEL:
+          type: string
+        PROMO_CODE:
+          type: string
+        AFFILIATE_ID:
+          type: string
+        MERCHANT_ID:
+          type: string
+        STORE_ID:
+          type: string
+        ITEMS_COUNT:
+          type: number
+        FRAUD_SCORE:
+          type: number
+        GEO_LAT:
+          type: number
+        GEO_LON:
+          type: number
+        SHIPPING_ADDR1:
+          type: string
+        SHIPPING_ADDR2:
+          type: string
+        SHIPPING_CITY:
+          type: string
+        SHIPPING_STATE:
+          type: string
+        SHIPPING_POSTAL_CODE:
+          type: string
+        SHIPPING_COUNTRY:
+          type: string
+        BILLING_ADDR1:
+          type: string
+        BILLING_ADDR2:
+          type: string
+        BILLING_CITY:
+          type: string
+        BILLING_STATE:
+          type: string
+        BILLING_POSTAL_CODE:
+          type: string
+        BILLING_COUNTRY:
+          type: string
+        GIFT_WRAP:
+          type: string
+        IS_GIFT:
+          type: string
+        SPECIAL_INSTRUCTIONS: {
+          }
+        REFERENCE_ID:
+          type: string
+        SSN:
+          type: string
+        CREATED_AT:
+          type: date
+        UPDATED_AT:
+          type: date
+        CANCELLED_AT:
+          type: date
+        RETURN_WINDOW_DAYS:
+          type: number
+        VERSION:
+          type: number
+  CatalogMaskingMapper2.out.values:
+    type: array
+    items:
+      type: object
+      properties:
+        ORDER_ID:
+          type: number
+        CUSTOMER_ID:
+          type: number
+        ORDER_TS:
+          type: date
+        ORDER_TS_TZ:
+          type: string
+        ORDER_DATE:
+          type: date
+        AMOUNT:
+          type: number
+        TAX_AMOUNT:
+          type: number
+        DISCOUNT_AMOUNT:
+          type: number
+        SHIPPING_FEE:
+          type: number
+        CURRENCY:
+          type: string
+        STATUS:
+          type: string
+        PAYMENT_METHOD:
+          type: string
+        CARD_BRAND:
+          type: string
+        CARD_LAST4:
+          type: string
+        CARD_BIN:
+          type: string
+        CARD_EXP_MONTH:
+          type: number
+        CARD_EXP_YEAR:
+          type: number
+        IP_ADDRESS:
+          type: string
+        DEVICE_ID:
+          type: string
+        DEVICE_FINGERPRINT:
+          type: string
+        USER_AGENT:
+          type: string
+        CHANNEL:
+          type: string
+        PROMO_CODE:
+          type: string
+        AFFILIATE_ID:
+          type: string
+        MERCHANT_ID:
+          type: string
+        STORE_ID:
+          type: string
+        ITEMS_COUNT:
+          type: number
+        FRAUD_SCORE:
+          type: number
+        GEO_LAT:
+          type: number
+        GEO_LON:
+          type: number
+        SHIPPING_ADDR1:
+          type: string
+        SHIPPING_ADDR2:
+          type: string
+        SHIPPING_CITY:
+          type: string
+        SHIPPING_STATE:
+          type: string
+        SHIPPING_POSTAL_CODE:
+          type: string
+        SHIPPING_COUNTRY:
+          type: string
+        BILLING_ADDR1:
+          type: string
+        BILLING_ADDR2:
+          type: string
+        BILLING_CITY:
+          type: string
+        BILLING_STATE:
+          type: string
+        BILLING_POSTAL_CODE:
+          type: string
+        BILLING_COUNTRY:
+          type: string
+        GIFT_WRAP:
+          type: string
+        IS_GIFT:
+          type: string
+        SPECIAL_INSTRUCTIONS: {
+          }
+        REFERENCE_ID:
+          type: string
+        SSN:
+          type: string
+        CREATED_AT:
+          type: date
+        UPDATED_AT:
+          type: date
+        CANCELLED_AT:
+          type: date
+        RETURN_WINDOW_DAYS:
+          type: number
+        VERSION:
+          type: number
+  Get Data from Events.out.result:
+    type: array
+    items:
+      type: object
+      properties:
+        EVENT_ID:
+          type: number
+        CUSTOMER_ID:
+          type: number
+        SESSION_ID:
+          type: string
+        EVENT_TS:
+          type: date
+        EVENT_TS_TZ:
+          type: string
+        EVENT_TYPE:
+          type: string
+        SUBTYPE:
+          type: string
+        PAGE_URL:
+          type: string
+        REFERRER_URL:
+          type: string
+        APP_VERSION:
+          type: string
+        OS_NAME:
+          type: string
+        OS_VERSION:
+          type: string
+        DEVICE_MODEL:
+          type: string
+        DEVICE_VENDOR:
+          type: string
+        BROWSER_NAME:
+          type: string
+        BROWSER_VERSION:
+          type: string
+        COUNTRY:
+          type: string
+        REGION:
+          type: string
+        CITY:
+          type: string
+        ZIP:
+          type: string
+        LATITUDE:
+          type: number
+        LONGITUDE:
+          type: number
+        ACCURACY_METERS:
+          type: number
+        IS_VPN:
+          type: string
+        IS_MOBILE:
+          type: string
+        NETWORK_CARRIER:
+          type: string
+        CONNECTION_TYPE:
+          type: string
+        LANGUAGE:
+          type: string
+        SCREEN_WIDTH:
+          type: number
+        SCREEN_HEIGHT:
+          type: number
+        COLOR_DEPTH:
+          type: number
+        TIME_ON_PAGE_MS:
+          type: number
+        CLICK_COUNT:
+          type: number
+        SCROLL_DEPTH_PCT:
+          type: number
+        ERROR_CODE:
+          type: string
+        ERROR_MESSAGE:
+          type: string
+        EXCEPTION_CLASS:
+          type: string
+        EXPERIMENT_ID:
+          type: string
+        VARIANT_ID:
+          type: string
+        SESSION_START_TS:
+          type: date
+        SESSION_END_TS:
+          type: date
+        SESSION_DURATION_MS:
+          type: number
+        ATTRIBUTES_JSON: {
+          }
+        HEADERS_CLOB: {
+          }
+        PAYLOAD_BLOB: {
+          }
+        RAW_SIG: {
+          }
+        INGESTION_TS:
+          type: date
+        PRODUCER:
+          type: string
+        CONSUMER:
+          type: string
+        PARTITION_KEY:
+          type: string
+        OFFSET_NUM:
+          type: number
+        SSN:
+          type: string
+  CatalogMaskingMapper3.out.values:
+    type: array
+    items:
+      type: object
+      properties:
+        EVENT_ID:
+          type: number
+        CUSTOMER_ID:
+          type: number
+        SESSION_ID:
+          type: string
+        EVENT_TS:
+          type: date
+        EVENT_TS_TZ:
+          type: string
+        EVENT_TYPE:
+          type: string
+        SUBTYPE:
+          type: string
+        PAGE_URL:
+          type: string
+        REFERRER_URL:
+          type: string
+        APP_VERSION:
+          type: string
+        OS_NAME:
+          type: string
+        OS_VERSION:
+          type: string
+        DEVICE_MODEL:
+          type: string
+        DEVICE_VENDOR:
+          type: string
+        BROWSER_NAME:
+          type: string
+        BROWSER_VERSION:
+          type: string
+        COUNTRY:
+          type: string
+        REGION:
+          type: string
+        CITY:
+          type: string
+        ZIP:
+          type: string
+        LATITUDE:
+          type: number
+        LONGITUDE:
+          type: number
+        ACCURACY_METERS:
+          type: number
+        IS_VPN:
+          type: string
+        IS_MOBILE:
+          type: string
+        NETWORK_CARRIER:
+          type: string
+        CONNECTION_TYPE:
+          type: string
+        LANGUAGE:
+          type: string
+        SCREEN_WIDTH:
+          type: number
+        SCREEN_HEIGHT:
+          type: number
+        COLOR_DEPTH:
+          type: number
+        TIME_ON_PAGE_MS:
+          type: number
+        CLICK_COUNT:
+          type: number
+        SCROLL_DEPTH_PCT:
+          type: number
+        ERROR_CODE:
+          type: string
+        ERROR_MESSAGE:
+          type: string
+        EXCEPTION_CLASS:
+          type: string
+        EXPERIMENT_ID:
+          type: string
+        VARIANT_ID:
+          type: string
+        SESSION_START_TS:
+          type: date
+        SESSION_END_TS:
+          type: date
+        SESSION_DURATION_MS:
+          type: number
+        ATTRIBUTES_JSON: {
+          }
+        HEADERS_CLOB: {
+          }
+        PAYLOAD_BLOB: {
+          }
+        RAW_SIG: {
+          }
+        INGESTION_TS:
+          type: date
+        PRODUCER:
+          type: string
+        CONSUMER:
+          type: string
+        PARTITION_KEY:
+          type: string
+        OFFSET_NUM:
+          type: number
+        SSN:
+          type: string

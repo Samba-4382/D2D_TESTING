@@ -1,0 +1,21 @@
+stages:
+  Stage 1:
+    actors:
+      CustomerSEQ:
+        parent: MaskingSequence
+        in:
+          maskingId:
+            const: CUSTOMER_ID_SEQ
+          interface:
+            const: POSTGRESQL_ADMIN
+          category:
+            const: enable_sequence
+          useInstanceId:
+            const: false
+          sequenceId:
+            const: CUSTOMER_ID_SEQ
+          sequenceInterface:
+            const: D2d_oracle
+        out:
+          value:
+            schema: number

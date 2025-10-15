@@ -1,0 +1,625 @@
+stages:
+  Input:
+    actors:
+      PopulationArgs:
+        parent: PopulationArgs
+        readonly: true
+        in:
+          EVENT_ID:
+            external: EVENT_ID
+            schema: any
+            mandatory: false
+          CUSTOMER_ID:
+            external: CUSTOMER_ID
+            schema: any
+            mandatory: false
+          SESSION_ID:
+            external: SESSION_ID
+            schema: any
+            mandatory: false
+          EVENT_TS:
+            external: EVENT_TS
+            schema: any
+            mandatory: false
+          EVENT_TS_TZ:
+            external: EVENT_TS_TZ
+            schema: any
+            mandatory: false
+          EVENT_TYPE:
+            external: EVENT_TYPE
+            schema: any
+            mandatory: false
+          SUBTYPE:
+            external: SUBTYPE
+            schema: any
+            mandatory: false
+          PAGE_URL:
+            external: PAGE_URL
+            schema: any
+            mandatory: false
+          REFERRER_URL:
+            external: REFERRER_URL
+            schema: any
+            mandatory: false
+          APP_VERSION:
+            external: APP_VERSION
+            schema: any
+            mandatory: false
+          OS_NAME:
+            external: OS_NAME
+            schema: any
+            mandatory: false
+          OS_VERSION:
+            external: OS_VERSION
+            schema: any
+            mandatory: false
+          DEVICE_MODEL:
+            external: DEVICE_MODEL
+            schema: any
+            mandatory: false
+          DEVICE_VENDOR:
+            external: DEVICE_VENDOR
+            schema: any
+            mandatory: false
+          BROWSER_NAME:
+            external: BROWSER_NAME
+            schema: any
+            mandatory: false
+          BROWSER_VERSION:
+            external: BROWSER_VERSION
+            schema: any
+            mandatory: false
+          COUNTRY:
+            external: COUNTRY
+            schema: any
+            mandatory: false
+          REGION:
+            external: REGION
+            schema: any
+            mandatory: false
+          CITY:
+            external: CITY
+            schema: any
+            mandatory: false
+          ZIP:
+            external: ZIP
+            schema: any
+            mandatory: false
+          LATITUDE:
+            external: LATITUDE
+            schema: any
+            mandatory: false
+          LONGITUDE:
+            external: LONGITUDE
+            schema: any
+            mandatory: false
+          ACCURACY_METERS:
+            external: ACCURACY_METERS
+            schema: any
+            mandatory: false
+          IS_VPN:
+            external: IS_VPN
+            schema: any
+            mandatory: false
+          IS_MOBILE:
+            external: IS_MOBILE
+            schema: any
+            mandatory: false
+          NETWORK_CARRIER:
+            external: NETWORK_CARRIER
+            schema: any
+            mandatory: false
+          CONNECTION_TYPE:
+            external: CONNECTION_TYPE
+            schema: any
+            mandatory: false
+          LANGUAGE:
+            external: LANGUAGE
+            schema: any
+            mandatory: false
+          SCREEN_WIDTH:
+            external: SCREEN_WIDTH
+            schema: any
+            mandatory: false
+          SCREEN_HEIGHT:
+            external: SCREEN_HEIGHT
+            schema: any
+            mandatory: false
+          COLOR_DEPTH:
+            external: COLOR_DEPTH
+            schema: any
+            mandatory: false
+          TIME_ON_PAGE_MS:
+            external: TIME_ON_PAGE_MS
+            schema: any
+            mandatory: false
+          CLICK_COUNT:
+            external: CLICK_COUNT
+            schema: any
+            mandatory: false
+          SCROLL_DEPTH_PCT:
+            external: SCROLL_DEPTH_PCT
+            schema: any
+            mandatory: false
+          ERROR_CODE:
+            external: ERROR_CODE
+            schema: any
+            mandatory: false
+          ERROR_MESSAGE:
+            external: ERROR_MESSAGE
+            schema: any
+            mandatory: false
+          EXCEPTION_CLASS:
+            external: EXCEPTION_CLASS
+            schema: any
+            mandatory: false
+          EXPERIMENT_ID:
+            external: EXPERIMENT_ID
+            schema: any
+            mandatory: false
+          VARIANT_ID:
+            external: VARIANT_ID
+            schema: any
+            mandatory: false
+          SESSION_START_TS:
+            external: SESSION_START_TS
+            schema: any
+            mandatory: false
+          SESSION_END_TS:
+            external: SESSION_END_TS
+            schema: any
+            mandatory: false
+          SESSION_DURATION_MS:
+            external: SESSION_DURATION_MS
+            schema: any
+            mandatory: false
+          ATTRIBUTES_JSON:
+            external: ATTRIBUTES_JSON
+            schema: any
+            mandatory: false
+          HEADERS_CLOB:
+            external: HEADERS_CLOB
+            schema: any
+            mandatory: false
+          PAYLOAD_BLOB:
+            external: PAYLOAD_BLOB
+            schema: any
+            mandatory: false
+          RAW_SIG:
+            external: RAW_SIG
+            schema: any
+            mandatory: false
+          INGESTION_TS:
+            external: INGESTION_TS
+            schema: any
+            mandatory: false
+          PRODUCER:
+            external: PRODUCER
+            schema: any
+            mandatory: false
+          CONSUMER:
+            external: CONSUMER
+            schema: any
+            mandatory: false
+          PARTITION_KEY:
+            external: PARTITION_KEY
+            schema: any
+            mandatory: false
+          OFFSET_NUM:
+            external: OFFSET_NUM
+            schema: any
+            mandatory: false
+          SSN:
+            external: SSN
+            schema: any
+            mandatory: false
+      SyncDeleteMode:
+        parent: SyncDeleteMode
+        in:
+          interface:
+            schema: any
+          table:
+            const: null
+            external: table
+  Source:
+    actors:
+      Get Sync Source Data Indicator:
+        parent: InnerFlow
+        condition: value
+        in:
+          flowName:
+            const: GetSyncSourceDataIndicator
+        out:
+          value:
+            schema: boolean
+      Query:
+        parent: SourceDbQuery
+        in:
+          interface:
+            const: D2d_oracle
+          sql:
+            const: select * from CUSTOMER.EVENTS
+          parent_rows:
+            link: PopulationArgs/parent_rows
+        out:
+          result:
+            schema: '#ref'
+      Get SEQ_CACHE_INTERFACE:
+        parent: FabricSetRead
+        in:
+          key:
+            const: SEQ_CACHE_INTERFACE
+            default: false
+      Get MASKING_CACHE_TTL:
+        parent: FabricSetRead
+        in:
+          key:
+            const: MASKING_CACHE_TTL
+            default: false
+  Mask Data Based On Catalog:
+    actors:
+      Catalog Masking Mapper:
+        parent: CatalogMaskingMapper
+        in:
+          interface:
+            const: null
+            link: Get SEQ_CACHE_INTERFACE/result
+          mtable:
+            schema: any
+          dataPlatform:
+            const: D2d_oracle
+          schema:
+            const: CUSTOMER
+          dataset:
+            const: EVENTS
+          useExecutionId:
+            const: true
+          ttl:
+            link: Get MASKING_CACHE_TTL/result
+            schema: number
+            mandatory: false
+          values:
+            link: Query/result
+  LU Table:
+    last: 1
+    actors:
+      EVENTS:
+        parent: DbLoad
+        in:
+          interface:
+            const: fabric
+          schema:
+            const: null
+            external: schema
+          table:
+            const: null
+            external: table
+          fields:
+            const:
+            - EVENT_ID
+            - CUSTOMER_ID
+            - SESSION_ID
+            - EVENT_TS
+            - EVENT_TS_TZ
+            - EVENT_TYPE
+            - SUBTYPE
+            - PAGE_URL
+            - REFERRER_URL
+            - APP_VERSION
+            - OS_NAME
+            - OS_VERSION
+            - DEVICE_MODEL
+            - DEVICE_VENDOR
+            - BROWSER_NAME
+            - BROWSER_VERSION
+            - COUNTRY
+            - REGION
+            - CITY
+            - ZIP
+            - LATITUDE
+            - LONGITUDE
+            - ACCURACY_METERS
+            - IS_VPN
+            - IS_MOBILE
+            - NETWORK_CARRIER
+            - CONNECTION_TYPE
+            - LANGUAGE
+            - SCREEN_WIDTH
+            - SCREEN_HEIGHT
+            - COLOR_DEPTH
+            - TIME_ON_PAGE_MS
+            - CLICK_COUNT
+            - SCROLL_DEPTH_PCT
+            - ERROR_CODE
+            - ERROR_MESSAGE
+            - EXCEPTION_CLASS
+            - EXPERIMENT_ID
+            - VARIANT_ID
+            - SESSION_START_TS
+            - SESSION_END_TS
+            - SESSION_DURATION_MS
+            - ATTRIBUTES_JSON
+            - HEADERS_CLOB
+            - PAYLOAD_BLOB
+            - RAW_SIG
+            - INGESTION_TS
+            - PRODUCER
+            - CONSUMER
+            - PARTITION_KEY
+            - OFFSET_NUM
+            - SSN
+          keys:
+            const:
+            - EVENT_ID
+          dialect:
+            const: sqlite
+          EVENT_ID:
+            schema: any
+          CUSTOMER_ID:
+            schema: any
+          SESSION_ID:
+            schema: any
+          EVENT_TS:
+            schema: any
+          EVENT_TS_TZ:
+            schema: any
+          EVENT_TYPE:
+            schema: any
+          SUBTYPE:
+            schema: any
+          PAGE_URL:
+            schema: any
+          REFERRER_URL:
+            schema: any
+          APP_VERSION:
+            schema: any
+          OS_NAME:
+            schema: any
+          OS_VERSION:
+            schema: any
+          DEVICE_MODEL:
+            schema: any
+          DEVICE_VENDOR:
+            schema: any
+          BROWSER_NAME:
+            schema: any
+          BROWSER_VERSION:
+            schema: any
+          COUNTRY:
+            schema: any
+          REGION:
+            schema: any
+          CITY:
+            schema: any
+          ZIP:
+            schema: any
+          LATITUDE:
+            schema: any
+          LONGITUDE:
+            schema: any
+          ACCURACY_METERS:
+            schema: any
+          IS_VPN:
+            schema: any
+          IS_MOBILE:
+            schema: any
+          NETWORK_CARRIER:
+            schema: any
+          CONNECTION_TYPE:
+            schema: any
+          LANGUAGE:
+            schema: any
+          SCREEN_WIDTH:
+            schema: any
+          SCREEN_HEIGHT:
+            schema: any
+          COLOR_DEPTH:
+            schema: any
+          TIME_ON_PAGE_MS:
+            schema: any
+          CLICK_COUNT:
+            schema: any
+          SCROLL_DEPTH_PCT:
+            schema: any
+          ERROR_CODE:
+            schema: any
+          ERROR_MESSAGE:
+            schema: any
+          EXCEPTION_CLASS:
+            schema: any
+          EXPERIMENT_ID:
+            schema: any
+          VARIANT_ID:
+            schema: any
+          SESSION_START_TS:
+            schema: any
+          SESSION_END_TS:
+            schema: any
+          SESSION_DURATION_MS:
+            schema: any
+          ATTRIBUTES_JSON:
+            schema: any
+          HEADERS_CLOB:
+            schema: any
+          PAYLOAD_BLOB:
+            schema: any
+          RAW_SIG:
+            schema: any
+          INGESTION_TS:
+            schema: any
+          PRODUCER:
+            schema: any
+          CONSUMER:
+            schema: any
+          PARTITION_KEY:
+            schema: any
+          OFFSET_NUM:
+            schema: any
+          SSN:
+            schema: any
+          params:
+            link:
+              path: Catalog Masking Mapper/values
+              iterate: Iterate
+  Post Load: {
+    }
+schemas:
+  Query.out.result:
+    type: object
+    properties:
+      EVENT_ID:
+        type: {
+          }
+      CUSTOMER_ID:
+        type: {
+          }
+      SESSION_ID:
+        type: {
+          }
+      EVENT_TS:
+        type: {
+          }
+      EVENT_TS_TZ:
+        type: {
+          }
+      EVENT_TYPE:
+        type: {
+          }
+      SUBTYPE:
+        type: {
+          }
+      PAGE_URL:
+        type: {
+          }
+      REFERRER_URL:
+        type: {
+          }
+      APP_VERSION:
+        type: {
+          }
+      OS_NAME:
+        type: {
+          }
+      OS_VERSION:
+        type: {
+          }
+      DEVICE_MODEL:
+        type: {
+          }
+      DEVICE_VENDOR:
+        type: {
+          }
+      BROWSER_NAME:
+        type: {
+          }
+      BROWSER_VERSION:
+        type: {
+          }
+      COUNTRY:
+        type: {
+          }
+      REGION:
+        type: {
+          }
+      CITY:
+        type: {
+          }
+      ZIP:
+        type: {
+          }
+      LATITUDE:
+        type: {
+          }
+      LONGITUDE:
+        type: {
+          }
+      ACCURACY_METERS:
+        type: {
+          }
+      IS_VPN:
+        type: {
+          }
+      IS_MOBILE:
+        type: {
+          }
+      NETWORK_CARRIER:
+        type: {
+          }
+      CONNECTION_TYPE:
+        type: {
+          }
+      LANGUAGE:
+        type: {
+          }
+      SCREEN_WIDTH:
+        type: {
+          }
+      SCREEN_HEIGHT:
+        type: {
+          }
+      COLOR_DEPTH:
+        type: {
+          }
+      TIME_ON_PAGE_MS:
+        type: {
+          }
+      CLICK_COUNT:
+        type: {
+          }
+      SCROLL_DEPTH_PCT:
+        type: {
+          }
+      ERROR_CODE:
+        type: {
+          }
+      ERROR_MESSAGE:
+        type: {
+          }
+      EXCEPTION_CLASS:
+        type: {
+          }
+      EXPERIMENT_ID:
+        type: {
+          }
+      VARIANT_ID:
+        type: {
+          }
+      SESSION_START_TS:
+        type: {
+          }
+      SESSION_END_TS:
+        type: {
+          }
+      SESSION_DURATION_MS:
+        type: {
+          }
+      ATTRIBUTES_JSON:
+        type: {
+          }
+      HEADERS_CLOB:
+        type: {
+          }
+      PAYLOAD_BLOB:
+        type: {
+          }
+      RAW_SIG:
+        type: {
+          }
+      INGESTION_TS:
+        type: {
+          }
+      PRODUCER:
+        type: {
+          }
+      CONSUMER:
+        type: {
+          }
+      PARTITION_KEY:
+        type: {
+          }
+      OFFSET_NUM:
+        type: {
+          }
+      SSN:
+        type: {
+          }

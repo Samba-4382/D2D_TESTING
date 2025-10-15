@@ -1,0 +1,55 @@
+tags: CustomClonning,DummyClone_BWFlows
+stages:
+  Stage 1: {
+    }
+  Stage 2:
+    actors:
+      Loop from 1-1000 for each record:
+        parent: ForLoop
+        in:
+          from:
+            const: 1
+          to:
+            const: 100
+  Stage 3:
+    actors:
+      Cloning customer_id:
+        parent: StringFormat
+        in:
+          format:
+            const: ${customer_id}_${clone_id}
+          customer_id:
+            external: customer_id
+            schema: string
+            mandatory: false
+            createdBy: format
+          clone_id:
+            link:
+              path: Loop from 1-1000 for each record/i
+              iterate: Iterate
+            schema: integer
+            mandatory: false
+            createdBy: format
+  Stage 4:
+    actors:
+      Get on fabric:
+        parent: FabricGet
+        in:
+          luType:
+            const: Customer_test
+          iid:
+            const: null
+            link:
+              path: Cloning customer_id/string
+              pos: 0
+            default: false
+          syncMode:
+            const: 'ON'
+  Stage 5:
+    transactional: true
+    actors:
+      Getinstance iid to load:
+        parent: InnerFlow
+        in:
+          flowName:
+            const: Loadtable

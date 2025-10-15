@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DBConn xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xsi:type="DBConnGenericAdoJdbc" name="d2d_db2" type="genericdb" version="8.2.0">
+    <JdbcDriverName>DB2</JdbcDriverName>
+    <Active>true</Active>
+    <ConnectionProperties></ConnectionProperties>
+    <ConnectionStringServerSide>jdbc:db2://34.89.246.193:15000/D2D</ConnectionStringServerSide>
+    <PortNum>15000</PortNum>
+    <IsCustomConnectionStringServerSide>false</IsCustomConnectionStringServerSide>
+    <MinConnectionsNumber>0</MinConnectionsNumber>
+    <MaxConnectionsNumber>60</MaxConnectionsNumber>
+    <UseSelectAsteriskInAutoCreatedQueries>true</UseSelectAsteriskInAutoCreatedQueries>
+    <AutomaticMetadataLoading>false</AutomaticMetadataLoading>
+    <OfflineMode>true</OfflineMode>
+    <DataSource>34.89.246.193</DataSource>
+    <DataBase>D2D</DataBase>
+    <UserId>db2inst1</UserId>
+    <Password>~encs2~O479T3pwBbsTtBKy4A52QHykMufgXMMwayMQYe2C9mjI8VcCAOlnaw==</Password>
+    <Certificate></Certificate>
+    <SchemaFilter></SchemaFilter>
+    <CommandList></CommandList>
+</DBConn>

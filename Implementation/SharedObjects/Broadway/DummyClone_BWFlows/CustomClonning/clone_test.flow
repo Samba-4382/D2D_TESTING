@@ -1,0 +1,91 @@
+tags: CustomClonning
+stages:
+  Stage 1:
+    actors:
+      customer_id+clone_id:
+        parent: Const
+        in:
+          value:
+            const: null
+            external: customer_id
+        out:
+          value:
+            schema: string
+  Stage 2:
+    actors:
+      JavaScript1:
+        parent: JavaScript
+        in:
+          script:
+            const: |-
+              var out = new Object{};
+              var iidSplit = iid.split("_");
+
+              out.customerID = iidSplit[0];
+              out.cloneID = iidSplit[1];
+
+              out;
+          iid:
+            link: customer_id+clone_id/value
+            schema: string
+            mandatory: false
+        out:
+          result:
+            schema: '#ref'
+  Stage 3:
+    actors:
+      customer_id:
+        parent: Const
+        in:
+          value:
+            const: null
+            link: JavaScript1/result/customerID
+        out:
+          value:
+            schema: string
+      Logger1:
+        parent: Logger
+        in:
+          message:
+            const: Execute customerID ${cid} with cloneID ${cloneID}
+          cid:
+            link: JavaScript1/result/customerID
+            schema: string
+            mandatory: false
+            createdBy: message
+          cloneID:
+            link: JavaScript1/result/cloneID
+            schema: string
+            mandatory: false
+            createdBy: message
+  Stage 4:
+    actors:
+      FabricGet1:
+        parent: FabricGet
+        in:
+          luType:
+            const: Customer_test
+          iid:
+            const: null
+            link:
+              path: customer_id/value
+              pos: 0
+            default: false
+          syncMode:
+            const: 'ON'
+  Stage 5:
+    transactional: false
+    actors:
+      Getinstance iid to load:
+        parent: InnerFlow
+        in:
+          flowName:
+            const: Loadtable
+schemas:
+  JavaScript1.out.result:
+    type: object
+    properties:
+      customerID:
+        type: string
+      cloneID:
+        type: string

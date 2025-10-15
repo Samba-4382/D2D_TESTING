@@ -1,0 +1,26 @@
+tags: CustomMasking,DummyClone_BWFlows
+stages:
+  Stage 1:
+    actors:
+      Input Value:
+        parent: Const
+        in:
+          value:
+            const: null
+            external: value
+            schema: string
+        out:
+          value:
+            schema: string
+      FirstNames1:
+        parent: FirstNames
+  Stage 2:
+    actors:
+      RandomFromCollection1:
+        parent: RandomFromCollection
+        in:
+          collection:
+            link: FirstNames1/strings
+        out:
+          value:
+            external: value

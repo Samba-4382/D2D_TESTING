@@ -1,0 +1,8 @@
+stages:
+  Stage 1:
+    actors:
+      Logger1:
+        parent: Logger
+        in:
+          message:
+            const: '"New File detected"'

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DBConn xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xsi:type="DBConnGenericAdoJdbc" name="d2d_cassandra" type="genericdb" version="8.2.0">
+    <JdbcDriverName>Cassandra</JdbcDriverName>
+    <Active>true</Active>
+    <ConnectionProperties></ConnectionProperties>
+    <ConnectionStringServerSide>jdbc:cassandra://34.89.246.193:19042/d2d?consistency=QUORUM&amp;ssl=false</ConnectionStringServerSide>
+    <PortNum>19042</PortNum>
+    <IsCustomConnectionStringServerSide>true</IsCustomConnectionStringServerSide>
+    <MinConnectionsNumber>0</MinConnectionsNumber>
+    <MaxConnectionsNumber>60</MaxConnectionsNumber>
+    <UseSelectAsteriskInAutoCreatedQueries>true</UseSelectAsteriskInAutoCreatedQueries>
+    <AutomaticMetadataLoading>false</AutomaticMetadataLoading>
+    <OfflineMode>true</OfflineMode>
+    <DataSource>34.89.246.193</DataSource>
+    <DataBase>d2d</DataBase>
+    <UserId>cassandra</UserId>
+    <Password>~encs2~CuD7kFlTcATMtGkP3xYqXFgMPxhiimtayLJMHG3p1ujdpOWqC30A1nk=</Password>
+    <Certificate></Certificate>
+    <SchemaFilter></SchemaFilter>
+    <CommandList></CommandList>
+</DBConn>

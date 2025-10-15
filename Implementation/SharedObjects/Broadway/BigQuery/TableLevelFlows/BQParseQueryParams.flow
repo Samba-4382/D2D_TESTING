@@ -1,0 +1,147 @@
+tags: BigQuery
+stages:
+  Inputs:
+    actors:
+      CopySchemaInput:
+        parent: DeepCopy
+        in:
+          value:
+            external: tableSchema
+        out:
+          value:
+            schema: '#ref'
+      Params:
+        parent: Const
+        in:
+          value:
+            const: null
+            external: params
+            schema: '#ref'
+        out:
+          value:
+            schema: '#ref'
+  Loop over params:
+    actors:
+      FieldName:
+        parent: Const
+        in:
+          value:
+            const: null
+            link:
+              path: Params/value/field_name
+              iterate: Iterate
+      FieldValue:
+        parent: Const
+        in:
+          value:
+            const: null
+            link:
+              path: Params/value/field_value
+              iterate: Iterate
+  Value and Type:
+    actors:
+      FindFieldType:
+        parent: JavaScript
+        in:
+          script:
+            const:
+              userCode: |-
+                var res = null;
+                array.forEach(item => {
+                    if (item["column_name"] === field_name) {
+                        res = item["data_type"];
+                    }
+                });
+                res;
+              script: |-
+                var res = null;
+                array.forEach(function (item) {
+                  if (item["column_name"] === field_name) {
+                    res = item["data_type"];
+                  }
+                });
+                res;
+          array:
+            link: CopySchemaInput/value
+            schema: '#ref'
+            mandatory: false
+          field_name:
+            link: FieldName/value
+            schema: string
+            mandatory: false
+        out:
+          result:
+            schema: string
+  Parse to typed value:
+    actors:
+      StringToTypedValue:
+        parent: LuFunction
+        in:
+          functionName:
+            const: bqParseTdmQueryParam
+          fieldName:
+            link: FieldName/value
+            schema: any
+            mandatory: false
+          value:
+            link: FieldValue/value
+            schema: any
+            mandatory: false
+          type:
+            link: FindFieldType/result
+            schema: any
+            mandatory: false
+        out:
+          result:
+            schema: any
+  Output the array:
+    actors:
+      TypedParams:
+        parent: ArrayBuilder
+        in:
+          input:
+            link:
+              path: StringToTypedValue/result
+              pos: 0
+        out:
+          array:
+            external: parsedParamsValues
+            schema: '#ref'
+schemas:
+  CopySchemaInput.out.value:
+    type: array
+    items:
+      type: object
+      properties:
+        column_name:
+          type: string
+        data_type:
+          type: string
+  Params.in.value:
+    type: array
+    items: {
+      }
+  Params.out.value:
+    type: array
+    items:
+      type: object
+      properties:
+        field_name:
+          type: string
+        field_type:
+          type: string
+        field_value:
+          type: string
+  FindFieldType.in.array:
+    type: array
+    items:
+      type: object
+      properties:
+        column_name:
+          type: string
+        data_type:
+          type: string
+  TypedParams.out.array:
+    type: array
+    items:
+      type: string

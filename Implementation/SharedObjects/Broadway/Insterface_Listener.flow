@@ -1,0 +1,14 @@
+stages:
+  Stage 1:
+    actors:
+      InterfaceListener1:
+        parent: InterfaceListener
+        in:
+          flowName:
+            const: ProcessStorage_File
+          interfaceName:
+            const: localFilesystem
+          pollInterval:
+            const: 3
+  Stage 2: {
+    }

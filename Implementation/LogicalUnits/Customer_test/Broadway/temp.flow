@@ -1,0 +1,18 @@
+stages:
+  Stage 1:
+    actors:
+      FabricGet1:
+        parent: FabricGet
+        in:
+          luType:
+            const: Customer_test
+          iid:
+            const:
+            - '1_1'
+      DbCommand1:
+        parent: DbCommand
+        in:
+          interface:
+            const: fabric
+          sql:
+            const: select * from Customer_test.CUSTOMERS;
